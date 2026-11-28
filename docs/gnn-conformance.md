@@ -11,9 +11,9 @@ revision ships. AEOS keeps no copy of that logic.
 | Pin file | `.github/gnn-pin.json` |
 | Schema | `gnn-importer-pin/v1` |
 | Repository | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
-| Tag | `v5.1.0` |
-| Revision | `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` |
-| Recorded | `2026-11-12` |
+| Tag | `v5.2.0` |
+| Revision | `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` |
+| Recorded | `2026-11-28` |
 
 `.github/GNN.md` is the pointer: it names the pin file, the revision, the
 conformance workflow and the job key. The reader checks that those four facts
