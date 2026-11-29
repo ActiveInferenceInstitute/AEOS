@@ -7,7 +7,7 @@ from another vocabulary, and every statement below was checked against the
 pinned revision named in the table.
 
 The GNN pin recorded in `.github/gnn-pin.json` (schema
-`gnn-importer-pin/v1`) is `v5.2.1` (`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`),
+`gnn-importer-pin/v1`) is `v5.3.0` (`8db7dab691a9707854f7aa9622b3e2c269383332`),
 exercised by the `gnn-conformance` job named `gnn conformance (pinned)`; see
 [`gnn-conformance.md`](../gnn-conformance.md) for the pin fields and the arm.
 
@@ -20,7 +20,7 @@ the revision it was checked at.
 
 | Surface | Repository | Revision used for this cross-reference | Role |
 | --- | --- | --- | --- |
-| GNN | `ActiveInferenceInstitute/Generalized_Notation_Notation` | v5.0.3, commit `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1` (current pin: v5.2.1, commit `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`) | Notation and 25-step pipeline for specifying, validating, rendering, and executing active inference generative models. |
+| GNN | `ActiveInferenceInstitute/Generalized_Notation_Notation` | v5.0.3, commit `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1` (current pin: v5.3.0, commit `8db7dab691a9707854f7aa9622b3e2c269383332`) | Notation and 25-step pipeline for specifying, validating, rendering, and executing active inference generative models. |
 | Active Inference Ontology | `ActiveInferenceInstitute/Active_Inference_Ontology` | release v5, `main` = `0e127a5b5ed5db33a9fdd06be65c1dfca730dcf4`; bridge artifact `GNN/act_inf_ontology_terms.json` SHA-256 `b19e3d4c70cb7d47276978f4b1f21777089243f6a8514e86656b9e15f639656a` (64 declared labels, 12 resolved, 52 unresolved) | Controlled vocabulary of active inference and FEP concepts (429 terms, 238 typed relations) with a generated GNN vocabulary bridge. |
 | ATLAS | `ActiveInferenceInstitute/ATLAS` | `main` | Question-oriented discovery over entity, pattern, and typed-relationship graphs. |
 | AEOS | this repository | release v1.0.0 | Domain ontology of active and informational entities, roles, affordances, states, and interaction motifs in scientific ecosystems. |
