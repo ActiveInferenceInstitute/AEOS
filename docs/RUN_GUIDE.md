@@ -25,10 +25,12 @@ same change. `lock` checks freshness without installing packages.
 | Tool | Needed by | Notes |
 | --- | --- | --- |
 | `uv` (0.13 or newer) | every arm | The workflow installs it through the pinned setup action. |
-| Python 3.11 or newer | project arms | `requires-python = ">=3.11"`; local measurements record the actual version. |
-| Python 3.12 by default | `gnn` | The upstream parser requires `>=3.11,<3.15`; `GNN_PYTHON` selects its separate `.venv-gnn` interpreter. |
+| Python 3.12 or newer | project arms | The project declares `requires-python = ">=3.12"`. |
+| Python 3.12 by default | `gnn` | The pinned parser requires `>=3.12,<3.15`. `GNN_PYTHON` selects its own `.venv-gnn` interpreter. |
+| Python 3.14 or newer | [Template manuscript render](manuscript/README.md) | The pinned template has its own Python requirement. |
 | Network access | initial setup, `gnn` | Project arms are offline after setup; `.venv-gnn` is provisioned from the revision the pin names, which needs network. |
-| `soffice` (LibreOffice), `qpdf`, `pdftotext`, `pdfinfo`, `pdftoppm` | `release`, `render` | Missing commands are errors, not successful skipped rendering. |
+| `soffice` (LibreOffice), `pdfinfo`, `pdftoppm` | `release`, `render` | Generate and count page images from the maintained PDF and DOCX artifacts. |
+| `qpdf`, `pdftotext` | `release` | Validate PDF structure and published text. |
 
 ## Arms
 
@@ -45,7 +47,7 @@ same change. `lock` checks freshness without installing packages.
 | `gnn` | `python -m gnn.importers check --repo . --require-pointer --workflow .github/workflows/aeos.yml --job gnn-conformance` in `.venv-gnn` | Provisions the pinned parser revision first, then runs the reader that revision ships; see [GNN conformance](gnn-conformance.md). |
 | `release` | `python scripts/check_release.py` | Release, ontology, digest, archive, accessibility, freshness and rendering checks. |
 | `render` | `python scripts/render_artifacts.py` | Page images under ignored `qa/rendered/`; does not regenerate publication binaries. |
-| `compat` | `lock`, `validate`, `build`, `fast` | Calls the same arm functions with `.venv-compat` and Python 3.11 (`COMPAT_PYTHON` overrides). |
+| `compat` | `lock`, `validate`, `build`, `fast` | Calls the same arm functions with `.venv-compat` and Python 3.12 (`COMPAT_PYTHON` overrides). |
 | `gate` | Shared project gate plus `gnn` | Full local development gate retains GNN. |
 | `ci` | Full local gate plus `release` | Full local qualification retains GNN. |
 | `ci-project` | Shared project checks plus `release`, excluding GNN | Hosted `validate`; dedicated `gnn-conformance` alone owns hosted GNN. |
@@ -65,7 +67,7 @@ Each job uses
 | Job key | Display name | Arm | Interpreter |
 | --- | --- | --- | --- |
 | `validate` | `validate` | `./run.sh ci-project` | 3.14 |
-| `compat` | `compat` | `./run.sh compat` | 3.11 |
+| `compat` | `compat` | `./run.sh compat` | 3.12 |
 | `gnn-conformance` | `gnn conformance (pinned)` | `./run.sh gnn` | 3.12 |
 
 The former separate `release-checks` job is folded into `validate`. Its artifact

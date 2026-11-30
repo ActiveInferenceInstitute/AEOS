@@ -50,21 +50,24 @@ The published paper is [An Active Inference Ontology for Decentralized Science](
 
 ## Status
 
-Active, released as v1.0.0. Everything in this repository runs locally and
-offline: validation, the deterministic export, reporting, diffing, the test
-suite, and the release gate. No ontology command calls Coda, GitHub, Zenodo, or
-another network service. The release gate's artifact-freshness and page-image checks
-need external tools (`soffice`, `qpdf`, `pdftotext`, `pdfinfo`, `pdftoppm`);
-without them, those checks cannot run, but the ontology, manifest, and digest
-checks still do. The GNN conformance pin is `.github/gnn-pin.json`; the arm
-`./run.sh gnn` provisions the pinned parser revision in `.venv-gnn` and runs the
-reader that revision ships, and is the only network step in the repository. The
-pin, the pointer and the migration from the interim local reader are recorded in
-[`docs/gnn-conformance.md`](docs/gnn-conformance.md).
+Active, released as v1.0.0. Once the locked project environment is installed,
+validation, deterministic exports, reporting, diffing, tests, and release
+checks can run offline. The ontology commands operate on local files. On a
+cold cache, setup can download locked project dependencies.
+
+The release checks use `soffice`, `pdfinfo`, and `pdftoppm` for page images and
+`qpdf` and `pdftotext` for PDF verification. Missing tools fail the release
+gate.
+
+`./run.sh gnn` provisions a separate parser environment from
+`.github/gnn-pin.json` and runs the reader that revision ships. This setup can
+download the pinned GNN source and its dependencies. The
+[GNN conformance guide](docs/gnn-conformance.md) records the pin, pointer, and
+migration from the interim local reader.
 
 ## Quick start
 
-Requires Python 3.11 or newer and [`uv`](https://docs.astral.sh/uv/).
+Requires Python 3.12 or newer and [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
 ./run.sh setup
