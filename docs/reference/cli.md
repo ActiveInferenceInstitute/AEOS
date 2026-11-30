@@ -72,9 +72,12 @@ Print a machine-readable report for a source document.
 aeos report [--input PATH] [--schema PATH] [--format json]
 ```
 
-Always prints JSON: `{"valid": bool, "errors": [...], "source": str,
-"ontology": {...}, "summary": {...}}`. Returns `1` when the source has
-validation errors.
+The JSON always carries `valid`, `source`, and `errors`. When the source and
+schema load successfully, it also carries `ontology` and `summary`, including
+when schema or semantic validation fails. A loading error, such as a missing
+file or invalid YAML, returns only the common fields.
+
+A valid report returns `0`. Loading and validation failures return `1`.
 
 ## `diff`
 
