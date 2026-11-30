@@ -60,9 +60,9 @@ behind each one and the CI job that calls it.
 
 `check_release.py` verifies the release manifest and digests, the sidecar,
 archive checksums, PDF/DOCX/HTML accessibility and freshness, and renders the
-maintained publication artifacts to page images. Rendering needs `soffice`
-(LibreOffice), `qpdf`, `pdftotext`, `pdfinfo`, and `pdftoppm`; CI installs
-them. The gate's other checks run without them.
+maintained publication artifacts to page images. The rendering step uses
+`soffice` (LibreOffice), `pdfinfo`, and `pdftoppm`. The release gate also uses
+`qpdf` and `pdftotext` for PDF verification. CI installs all five tools.
 
 The GNN conformance pin and its arm are documented in
 [`docs/gnn-conformance.md`](docs/gnn-conformance.md).
