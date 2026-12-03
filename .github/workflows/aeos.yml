@@ -48,7 +48,7 @@ jobs:
       - name: Compatibility slice
         run: ./run.sh compat
 
-  # GNN pin: .github/gnn-pin.json (v5.4.0, e2bba8ae2bb5c656558a59cfa5927229f3f4e436)
+  # GNN pin: .github/gnn-pin.json (v5.4.1, 1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91)
   gnn-conformance:
     name: gnn conformance (pinned)
     runs-on: ubuntu-24.04
