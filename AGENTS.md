@@ -72,8 +72,8 @@ Sidecar conventions for `.aii/` are in [`.aii/AGENTS.md`](.aii/AGENTS.md).
 ## Ecosystem
 
 `docs/reference/ecosystem.md` records the verified cross-reference to GNN (measured at
-v5.0.3, commit `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`; the pin is now v5.4.0,
-commit `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`), the Active Inference
+v5.0.3, commit `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`; the pin is now v5.4.1,
+commit `1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`), the Active Inference
 Ontology release v5 bridge, and ATLAS. These are cross-references, not
 identifier mappings: do not equate AEOS identifiers with another vocabulary,
 and do not add a mapping without the reviewed-input and resolution process the
