@@ -84,14 +84,11 @@ by `./run.sh measure`.
   normalization rule to the pinned vocabulary copy and update the revision
   column. Owner: this repository's maintainer. Blocker: none in the
   repository; it needs network access to the pinned revision.
-- **Refresh the measured gate record for the cutover.**
-  `docs/_generated/gate-metrics.md` was sampled at `b5e1570`, before the reader
-  cutover, so its `gnn`, `gate`, and `ci` rows describe the deleted
-  `scripts/check_gnn.py` arm (`gnn`: 0.57 s) rather than the pinned importer.
-  `./run.sh measure` rewrites the record from the current `run.sh`;
-  `./run.sh docs` only checks that the record is self-consistent, so it does not
-  catch this drift. Owner: this repository's maintainer. Blocker: none; the
-  `gnn` step needs network access to provision `.venv-gnn`.
+- [x] **Refresh the measured gate record for the cutover.** Done 2026-12-07:
+  `./run.sh measure` on `de3783a` (GNN v6.0.0 pin, pinned-importer `gnn` arm)
+  recorded every arm as passed (136 tests collected, 97.13 % coverage). It is
+  published as historical observation 3 (`--record … --historical`), because a
+  current observation binds the whole tree and would go stale with the next commit.
 
 ## Known caveats and environment prerequisites (pass 3, 2026-11-11)
 

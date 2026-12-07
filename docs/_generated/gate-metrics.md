@@ -88,3 +88,30 @@ selected commands and environment. GNN acquisition requires separate admission.
 | ci-project | unmeasured | unmeasured |
 | ci | 51.97 | passed |
 | default | 2.98 | passed |
+
+## Historical observation 3
+
+- Measured at: 2026-12-07T15:18:25+00:00
+- Descriptive source HEAD: de3783a5cdbe70e61421cce431aec70514514262
+- Host/runtime: {"platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44", "python": "3.15.2", "uv": "uv 0.13.12 (093e301bd 2026-12-01 x86_64-unknown-linux-gnu)"}
+- Collected tests: 136
+- Coverage (%): 97.13
+
+| Arm | Seconds | Recorded result |
+| --- | --- | --- |
+| setup | 0.03 | passed |
+| lock | 0.03 | passed |
+| validate | 0.63 | passed |
+| build | 0.38 | passed |
+| lint | 0.11 | passed |
+| fast | 23.34 | passed |
+| test | 17.64 | passed |
+| compat | 26.15 | passed |
+| docs | 0.23 | passed |
+| gnn | 4.94 | passed |
+| release | 53.53 | passed |
+| render | 44.64 | passed |
+| gate | 25.51 | passed |
+| ci-project | 75.18 | passed |
+| ci | 71.54 | passed |
+| default | 18.53 | passed |
