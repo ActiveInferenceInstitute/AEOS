@@ -274,6 +274,559 @@
         "collected": 68,
         "coverage_percent": 97.13
       }
+    },
+    {
+      "arms": [
+        {
+          "name": "setup",
+          "seconds": 0.03,
+          "status": "passed"
+        },
+        {
+          "name": "lock",
+          "seconds": 0.03,
+          "status": "passed"
+        },
+        {
+          "name": "validate",
+          "seconds": 0.63,
+          "status": "passed"
+        },
+        {
+          "name": "build",
+          "seconds": 0.38,
+          "status": "passed"
+        },
+        {
+          "name": "lint",
+          "seconds": 0.11,
+          "status": "passed"
+        },
+        {
+          "name": "fast",
+          "seconds": 23.34,
+          "status": "passed"
+        },
+        {
+          "name": "test",
+          "seconds": 17.64,
+          "status": "passed"
+        },
+        {
+          "name": "compat",
+          "seconds": 26.15,
+          "status": "passed"
+        },
+        {
+          "name": "docs",
+          "seconds": 0.23,
+          "status": "passed"
+        },
+        {
+          "name": "gnn",
+          "seconds": 4.94,
+          "status": "passed"
+        },
+        {
+          "name": "release",
+          "seconds": 53.53,
+          "status": "passed"
+        },
+        {
+          "name": "render",
+          "seconds": 44.64,
+          "status": "passed"
+        },
+        {
+          "name": "gate",
+          "seconds": 25.51,
+          "status": "passed"
+        },
+        {
+          "name": "ci-project",
+          "seconds": 75.18,
+          "status": "passed"
+        },
+        {
+          "name": "ci",
+          "seconds": 71.54,
+          "status": "passed"
+        },
+        {
+          "name": "default",
+          "seconds": 18.53,
+          "status": "passed"
+        }
+      ],
+      "host": {
+        "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+        "python": "3.15.2",
+        "uv": "uv 0.13.12 (093e301bd 2026-12-01 x86_64-unknown-linux-gnu)"
+      },
+      "input_binding": {
+        "commands": {
+          "build": [
+            "./run.sh",
+            "build"
+          ],
+          "ci": [
+            "./run.sh",
+            "ci"
+          ],
+          "ci-project": [
+            "./run.sh",
+            "ci-project"
+          ],
+          "compat": [
+            "./run.sh",
+            "compat"
+          ],
+          "default": [
+            "./run.sh"
+          ],
+          "docs": [
+            "./run.sh",
+            "docs"
+          ],
+          "fast": [
+            "./run.sh",
+            "fast"
+          ],
+          "gate": [
+            "./run.sh",
+            "gate"
+          ],
+          "gnn": [
+            "./run.sh",
+            "gnn"
+          ],
+          "lint": [
+            "./run.sh",
+            "lint"
+          ],
+          "lock": [
+            "./run.sh",
+            "lock"
+          ],
+          "release": [
+            "./run.sh",
+            "release"
+          ],
+          "render": [
+            "./run.sh",
+            "render"
+          ],
+          "setup": [
+            "./run.sh",
+            "setup"
+          ],
+          "test": [
+            "./run.sh",
+            "test"
+          ],
+          "validate": [
+            "./run.sh",
+            "validate"
+          ]
+        },
+        "environment": {
+          "COMPAT_PYTHON": null,
+          "GNN_PYTHON": null,
+          "UV_PROJECT_ENVIRONMENT": null,
+          "UV_PYTHON": null
+        },
+        "files": [
+          {
+            "mode": 420,
+            "path": ".aii/AGENTS.md",
+            "sha256": "6520414636a8010755e867b591494f1b807d4335cfb931700c92b4a06f327ad8"
+          },
+          {
+            "mode": 420,
+            "path": ".aii/README.md",
+            "sha256": "a52f5e7f2b15f692a387a2cfe068f3a14fc7a49b817a059f72fad5bf069d9468"
+          },
+          {
+            "mode": 420,
+            "path": ".aii/config.yaml",
+            "sha256": "adc74bb636526819259f8d53450c71ff9015bf2465dd20257a1bc04186a752a8"
+          },
+          {
+            "mode": 420,
+            "path": ".aii/docs/AGENTS.md",
+            "sha256": "e9ebbd491c663c8b0b3f61c3fcae620a274f1393a033fba703ecc68c99a10030"
+          },
+          {
+            "mode": 420,
+            "path": ".aii/docs/INTEGRATION.md",
+            "sha256": "86c2c1b75becbdcfa902497a69003cedc7fb8621ce42c5d2396f5fb0df79403d"
+          },
+          {
+            "mode": 420,
+            "path": ".aii/docs/README.md",
+            "sha256": "0261452b708da4fd09fc9deff8aec3c35e00ef2c3c071e11fba6bfb04b31f84a"
+          },
+          {
+            "mode": 420,
+            "path": ".aii/readiness.json",
+            "sha256": "5662173c99841522cf6924b539e894414c3854955db19da1bbfd6d53ec48444b"
+          },
+          {
+            "mode": 420,
+            "path": ".gitattributes",
+            "sha256": "d00feaedee8b8325998749060a25f5715f1b727cbf831fa601c42c60ce3db589"
+          },
+          {
+            "mode": 420,
+            "path": ".github/GNN.md",
+            "sha256": "48a745509decfa4bda78dfcee9ae86cf2326b13946723c29d14f353a9d02c091"
+          },
+          {
+            "mode": 420,
+            "path": ".github/dependabot.yml",
+            "sha256": "f6c9eea0f68aa6469cb4986113ecf88cb8640036b70a89d537081fad2dcf34bf"
+          },
+          {
+            "mode": 420,
+            "path": ".github/gnn-pin.json",
+            "sha256": "b9089b65987cd51fbe56c37a3bc38abf046e582f642c43e3b6d98f1dca937cc9"
+          },
+          {
+            "mode": 420,
+            "path": ".github/workflows/aeos.yml",
+            "sha256": "d0dd96932fdd792a6793e4f7f5ab82f12f3af32258d40248148bfa8725b18ec3"
+          },
+          {
+            "mode": 420,
+            "path": ".gitignore",
+            "sha256": "9c671344bd4828fadbe05c4d9178006942ceb83e3d9bed92580df95f826e27fe"
+          },
+          {
+            "mode": 420,
+            "path": "AGENTS.md",
+            "sha256": "21466e44c50d13b6421ac65dde7e31a5eedee4567ebb16b22595d3b76e9e9aa3"
+          },
+          {
+            "mode": 420,
+            "path": "CITATION.cff",
+            "sha256": "8999f9c402e083fe572af3363e24ae1a8d3811ed6167ad66603e9f680ab7627f"
+          },
+          {
+            "mode": 420,
+            "path": "LICENSE",
+            "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
+          },
+          {
+            "mode": 420,
+            "path": "README.md",
+            "sha256": "3fb20c62f87a49d5626623af1f04500fd9c2b22f8e88a7b53013d8728377b07b"
+          },
+          {
+            "mode": 420,
+            "path": "REVIEW_LOG_2026-08-02.md",
+            "sha256": "8c8ce401938b3a3df5e0bce6c79ad843410b474fabf3e07ab1c5000ad54182c8"
+          },
+          {
+            "mode": 420,
+            "path": "TODO.md",
+            "sha256": "eeb1f8c997a17726f0c6417fa99a19b256b3c809bed94b8d87118c95e812e48f"
+          },
+          {
+            "mode": 420,
+            "path": "aeos.json",
+            "sha256": "9495529828f3a04ff5d644164cd5e97f7acfedca5df29a964f50dd6ebc2e36dd"
+          },
+          {
+            "mode": 420,
+            "path": "archive/2022-v2/7_20_2022_v2_ActInf-DeSci-AEOS-2022.docx",
+            "sha256": "bfaebb439502f5987cd34131b0071503050b5aa12a20cf48bc0a3ccc582c81bb"
+          },
+          {
+            "mode": 420,
+            "path": "archive/2022-v2/7_20_2022_v2_ActInf-DeSci-AEOS-2022.pdf",
+            "sha256": "ab5594fb41934023462e806117193cea13e1659e4bc7b6a31805499292151820"
+          },
+          {
+            "mode": 420,
+            "path": "archive/2022-v2/ActInf-DeSci-AEOS-2022.docx",
+            "sha256": "52899b64cdb2d5aafa520508b86a323f9ca690ddd32e0e6db889d4f9138d7e03"
+          },
+          {
+            "mode": 420,
+            "path": "archive/2022-v2/ActInf-DeSci-AEOS-2022.pdf",
+            "sha256": "9b0027c97026cb58be94b29958779b58b0dbf006e4e9a47d69d2f855f3a7576b"
+          },
+          {
+            "mode": 420,
+            "path": "archive/2022-v2/README.md",
+            "sha256": "cd4f6d021ace9325d4f23bcf9f81cf193b1d94ab8130c6c3a6b4a228d3ab9206"
+          },
+          {
+            "mode": 420,
+            "path": "archive/2022-v2/checksums.json",
+            "sha256": "1e4990c705c8cd6b040d1b81c40f84c0e35ac7a2f96ef67b0234f235bd026bda"
+          },
+          {
+            "mode": 420,
+            "path": "data/aeos.yaml",
+            "sha256": "25ed57c35edb54a87e814bf529f913f35cef2c5a9c14da660057741d3fd058ea"
+          },
+          {
+            "mode": 420,
+            "path": "docs/README.md",
+            "sha256": "feaad7e557a94b3466f37a8c5138829824282878c3158cc540127bab22513503"
+          },
+          {
+            "mode": 420,
+            "path": "docs/RUN_GUIDE.md",
+            "sha256": "6c0a87259ae2a74502cf202e5e47b7211e9c12665ead5dffe452085016ca9438"
+          },
+          {
+            "mode": 420,
+            "path": "docs/_generated/README.md",
+            "sha256": "de6a4db92b853d0f25ce6757628051539f0de0fe7cfc97a9a2c0ec95282b0736"
+          },
+          {
+            "mode": 420,
+            "path": "docs/data-contract.md",
+            "sha256": "94f7150d6a7dcf6c7aa65845207c841e21235674e7c2469b33f386a361c96fd7"
+          },
+          {
+            "mode": 420,
+            "path": "docs/documentation-index.md",
+            "sha256": "95f90552449af68af8f01ef580f90c2c617eb4b062e72c40aa371aaa4f48bc88"
+          },
+          {
+            "mode": 420,
+            "path": "docs/gnn-conformance.md",
+            "sha256": "faa18d7d7afc290d0d4597f1513384d3af70ade4cdcac55ae68aa5d4e22a5ad8"
+          },
+          {
+            "mode": 420,
+            "path": "docs/guides/contributing.md",
+            "sha256": "fa14c7a471a711cf9212ba7384bcdcc9993b782a61328993c96cd1f846693c00"
+          },
+          {
+            "mode": 420,
+            "path": "docs/guides/forking.md",
+            "sha256": "bce2ee5e8071a1c035e16e17da9dc92949c438fa7e6c6ffa4c2bcd73dff8ca4a"
+          },
+          {
+            "mode": 420,
+            "path": "docs/guides/publication.md",
+            "sha256": "aac3ad2b00dcad1bb46788f65c1423ba41b6b05db8da1c4223e7cbb969d04bee"
+          },
+          {
+            "mode": 420,
+            "path": "docs/manuscript/01_aeos.md",
+            "sha256": "1925f73405960fc9e8028b6c9b05321c649ec3b94d50dc7536d080deba43f3dd"
+          },
+          {
+            "mode": 420,
+            "path": "docs/manuscript/99_references.md",
+            "sha256": "bdaf0cb7e6e5178804448b09006f2ae23550d1bf5561025472d7bbf93924f913"
+          },
+          {
+            "mode": 420,
+            "path": "docs/manuscript/AGENTS.md",
+            "sha256": "237371fc04a4d2ab4b1f1055f20be64c19ed154b01812c6ac1a6a71c2a59956f"
+          },
+          {
+            "mode": 420,
+            "path": "docs/manuscript/README.md",
+            "sha256": "623fddc01f233b0da153ef719e1b76109b7a8ae5d40d34a130cf04ccf104ee1a"
+          },
+          {
+            "mode": 420,
+            "path": "docs/manuscript/config.yaml",
+            "sha256": "0f051f7b9d17c51c8e5e44f99977b98f5c849f0fb76f50ca8eef1bdefc9c167e"
+          },
+          {
+            "mode": 420,
+            "path": "docs/manuscript/preamble.md",
+            "sha256": "2af6498fd3a86052d6f3e34afb0840a486b1be298c73c1127f5cc9058638c202"
+          },
+          {
+            "mode": 420,
+            "path": "docs/manuscript/references.bib",
+            "sha256": "be4e2b4bd7108f7d240b631cbf3c0d0e04d8d9f3d71bb54d57cd66b5ad1a0e48"
+          },
+          {
+            "mode": 420,
+            "path": "docs/reference/cli.md",
+            "sha256": "fb40a8ed14e67661301ec1bd45913bb7ba7d31432b02aafbfe194aab19ac9148"
+          },
+          {
+            "mode": 420,
+            "path": "docs/reference/data-contract.md",
+            "sha256": "ea6dbfa098b5eb2e27f903b45f1e6fdea27a9db0176859d8930e4c8284fbad1f"
+          },
+          {
+            "mode": 420,
+            "path": "docs/reference/ecosystem.md",
+            "sha256": "c96618198f6cc3c83fa636070db6cd4ee76444451f85153b7f0d5237022d33ae"
+          },
+          {
+            "mode": 420,
+            "path": "docs/reference/model.md",
+            "sha256": "04e7986342291ec21c4a35fcce7f3381d40fc1cbce95dfd1fcad8b2d3ae90645"
+          },
+          {
+            "mode": 420,
+            "path": "paper/README.md",
+            "sha256": "7948c32bbe53f693c6c411041938ed9c89ef073b967d5745d5416bd0de2352c0"
+          },
+          {
+            "mode": 420,
+            "path": "paper/aeos-2022-v2.docx",
+            "sha256": "36974341df5459fa1c5784d654c4bd538ed11bb2f80ebe31c99a278923b90022"
+          },
+          {
+            "mode": 420,
+            "path": "paper/aeos-2022-v2.pdf",
+            "sha256": "caa19b14e582aca26d650cca9bf4f7c3e682a60bdf1188d4af349f2281b927f7"
+          },
+          {
+            "mode": 420,
+            "path": "paper/aeos-local.docx",
+            "sha256": "340ec3ed9be84c96a71edc4fe3eacbb797b9ff8b2fbd39ec78773246efae68ec"
+          },
+          {
+            "mode": 420,
+            "path": "paper/aeos-local.html",
+            "sha256": "e40e74efd8e5a4c72c78a79b1321ba894e4cf36ef9c7bb8b44e7593ff8c25da0"
+          },
+          {
+            "mode": 420,
+            "path": "paper/aeos-local.pdf",
+            "sha256": "f5ed1adb576694033e0b2a32251196f7e2e87ddd12be2093ce4ed81e04269837"
+          },
+          {
+            "mode": 420,
+            "path": "pyproject.toml",
+            "sha256": "f7e76a80bc112448d7b4f992da1b6603532b25f094435603674122494d06ceaa"
+          },
+          {
+            "mode": 420,
+            "path": "releases.json",
+            "sha256": "af2a1e1d948005a8861379058631a925c98d187aaf15daa683078e7cb228fdff"
+          },
+          {
+            "mode": 493,
+            "path": "run.sh",
+            "sha256": "ad94922e2facd1d74c7d9dcdeae44f663106a2359caf8e6b74d9213742cf17dd"
+          },
+          {
+            "mode": 420,
+            "path": "schema/aeos.schema.json",
+            "sha256": "d44f16575183ca6b7245153023c8a796ed2c17f2830dabf1fdec3e0228e1446b"
+          },
+          {
+            "mode": 420,
+            "path": "scripts/README.md",
+            "sha256": "83a0e1ae96ff641c7538717ce1c072d8d8d8196a5ba782ffa1b46b06c1708e6b"
+          },
+          {
+            "mode": 493,
+            "path": "scripts/add_docx_alt_text.py",
+            "sha256": "30ec5b0ebb4b42fd1e62a37fe4c94d501f60fb11bb41282a0b08ccdedaba72b1"
+          },
+          {
+            "mode": 493,
+            "path": "scripts/check_docs.py",
+            "sha256": "62048e9f68d9e195b6be3f86ddd2d4e35cdf8d169c3db22d2449c2620869f9b9"
+          },
+          {
+            "mode": 493,
+            "path": "scripts/check_release.py",
+            "sha256": "6fec2e77e8eb9ca82ad014f318b884937f55cb18e0688cf6a0590c00e54c7d9a"
+          },
+          {
+            "mode": 493,
+            "path": "scripts/gate_metrics.py",
+            "sha256": "476067dd6173858452b737b54e027d69b97fc18d99378dcadf4109fb6cb75e01"
+          },
+          {
+            "mode": 493,
+            "path": "scripts/render_artifacts.py",
+            "sha256": "e4126fc0125baaae1e82f8ec1b88a531078434daa58319d1351633de25472bd3"
+          },
+          {
+            "mode": 420,
+            "path": "src/README.md",
+            "sha256": "48fbc48f762b236b2476434e1895f3c19a942f795c69d4c47bad493787058f37"
+          },
+          {
+            "mode": 420,
+            "path": "src/aeos/__init__.py",
+            "sha256": "2dae42fce54ee18da54647d9c1c4abe82c29922ba342d3cb8f9223c1396afcb5"
+          },
+          {
+            "mode": 420,
+            "path": "src/aeos/__main__.py",
+            "sha256": "76947fec6bbc9136a9b7cad2394292ee3329dfc444df4b2805e52fa2d5e3f1f6"
+          },
+          {
+            "mode": 420,
+            "path": "src/aeos/cli.py",
+            "sha256": "dd7f9a81efaa0b9d1f921fad78e52bb0e77b85c7d54eee0a12e7948a80093319"
+          },
+          {
+            "mode": 420,
+            "path": "src/aeos/core.py",
+            "sha256": "406ff9b292589ffffbb8ecdf3892501c6f6bc448f8483c009543b1a8233c68a2"
+          },
+          {
+            "mode": 420,
+            "path": "tests/README.md",
+            "sha256": "b1b9835c73a8e16260eacf3b75268af473b7fd106f0f4e93cc3e563d299d30df"
+          },
+          {
+            "mode": 420,
+            "path": "tests/test_cli.py",
+            "sha256": "cf57af02f377bb58e2d90cbc8d9d996f7546c8d8bdcf7ffbacad9285028f8426"
+          },
+          {
+            "mode": 420,
+            "path": "tests/test_core.py",
+            "sha256": "1603187a51065cd91af3b43cc3ca09ab47682de67364ee878b768e7c7bf0d4c5"
+          },
+          {
+            "mode": 420,
+            "path": "tests/test_gate.py",
+            "sha256": "d680a42c7980d9f8a49fe13a95e793729b9f25c242868f48067958de7dd40af1"
+          },
+          {
+            "mode": 420,
+            "path": "tests/test_gate_metrics.py",
+            "sha256": "c50cbfd006df1e5c61f530668aed605cb0a675a4647f7f73713c7f25c2ced533"
+          },
+          {
+            "mode": 420,
+            "path": "tests/test_release_checks.py",
+            "sha256": "6e17d272ddab75865900e35101840e9405ac3810745486532dcef105d978fb03"
+          },
+          {
+            "mode": 420,
+            "path": "tests/test_render_artifacts.py",
+            "sha256": "f69ceb3760810598ac2000cb1c195bd8c28f045a1ff10e19af0a28643df8b14e"
+          },
+          {
+            "mode": 420,
+            "path": "uv.lock",
+            "sha256": "6b5e61c295bda3b441be3a4fb20f063043a7f2de2a7cbfa0e43f55b8acc9d89f"
+          }
+        ],
+        "output_directory": "docs/_generated",
+        "sha256": "f78403e5c46ed42561148a2f428422922a0a14ec046c0b1ba6ad1a41c12028d7"
+      },
+      "measured_at": "2026-12-07T15:18:25+00:00",
+      "schema": "aeos-gate-observation/v1",
+      "source_revision": "de3783a5cdbe70e61421cce431aec70514514262",
+      "tests": {
+        "collected": 136,
+        "coverage_percent": 97.13
+      }
     }
   ],
   "schema": "aeos-gate-metrics/v3"
