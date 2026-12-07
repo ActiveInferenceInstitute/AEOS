@@ -61,6 +61,12 @@ owned by `run.sh`, not repeated in workflow shell blocks.
 
 ## CI jobs
 
+**Hosted CI is currently unavailable.** GitHub Actions is turned off for the
+ActiveInferenceInstitute organization, so these jobs do not run and a hosted
+run is not evidence. The evidence for a change is a local `./run.sh ci` (or
+`./run.sh gate` when the release tools are absent). The table stays as the
+contract for when hosted CI returns.
+
 Each job uses
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`.
 

@@ -36,7 +36,7 @@ The published paper is [An Active Inference Ontology for Decentralized Science](
 - [GNN](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation) —
   the Institute's notation and 25-step pipeline for specifying, validating,
   rendering, and executing active inference generative models; see its
-  [integration guides](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91/docs/gnn/integration)
+  [integration guides](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration)
   and the [downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/gnn/integration/downstream_adoption.md)
   for repositories that consume the notation.
 - [Active Inference Ontology](https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology) —

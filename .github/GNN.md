@@ -3,8 +3,8 @@
 `gnn conformance (pinned)` is the display name of the `gnn-conformance` job in
 `.github/workflows/aeos.yml`. The job reads `.github/gnn-pin.json`, whose
 schema is `gnn-importer-pin/v1` and which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.1`
-(`1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`).
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
+(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`).
 
 The job calls `./run.sh gnn`, which materializes that revision in `.venv-gnn`
 and then runs the upstream reader it ships:
