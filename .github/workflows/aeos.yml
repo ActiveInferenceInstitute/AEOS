@@ -1,3 +1,6 @@
+# Hosted GitHub Actions is currently unavailable for the organization, so this
+# workflow does not run. Local evidence: `./run.sh ci` (see docs/RUN_GUIDE.md).
+# The file stays as the contract for when hosted CI returns.
 name: AEOS validation
 
 on:
