@@ -1,3 +1,6 @@
+# Hosted GitHub Actions is currently unavailable for the organization, so this
+# workflow does not run. Local evidence: `./run.sh ci` (see docs/RUN_GUIDE.md).
+# The file stays as the contract for when hosted CI returns.
 name: AEOS validation
 
 on:
@@ -48,7 +51,7 @@ jobs:
       - name: Compatibility slice
         run: ./run.sh compat
 
-  # GNN pin: .github/gnn-pin.json (v5.4.1, 1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91)
+  # GNN pin: .github/gnn-pin.json (v6.0.0, 574a43ed25670d52e1e6c0a8418ab25cb2f47041)
   gnn-conformance:
     name: gnn conformance (pinned)
     runs-on: ubuntu-24.04

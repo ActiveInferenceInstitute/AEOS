@@ -7,20 +7,22 @@ from another vocabulary, and every statement below was checked against the
 pinned revision named in the table.
 
 The GNN pin recorded in `.github/gnn-pin.json` (schema
-`gnn-importer-pin/v1`) is `v5.4.1` (`1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`),
+`gnn-importer-pin/v1`) is `v6.0.0` (`574a43ed25670d52e1e6c0a8418ab25cb2f47041`),
 exercised by the `gnn-conformance` job named `gnn conformance (pinned)`; see
 [`gnn-conformance.md`](../gnn-conformance.md) for the pin fields and the arm.
 
-The overlap results below were measured at `v5.0.3`
-(`8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`), the pin when the cross-reference
-was taken. They have not been re-measured at the current pin, so each row names
-the revision it was checked at.
+The GNN overlap below was first measured at `v5.0.3`
+(`8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`) and re-measured on 2026-12-06 at
+the current pin `v6.0.0`: GNN's annotation vocabulary
+`src/gnn/ontology/act_inf_ontology_terms.json` is byte-identical at both
+revisions (64 labels), and the result is unchanged. The ontology overlap names
+the release it was checked at.
 
 ## Surfaces
 
 | Surface | Repository | Revision used for this cross-reference | Role |
 | --- | --- | --- | --- |
-| GNN | `ActiveInferenceInstitute/Generalized_Notation_Notation` | v5.0.3, commit `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1` (current pin: v5.4.1, commit `1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`) | Notation and 25-step pipeline for specifying, validating, rendering, and executing active inference generative models. |
+| GNN | `ActiveInferenceInstitute/Generalized_Notation_Notation` | v6.0.0, commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041` (first measured at v5.0.3, commit `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`) | Notation and 25-step pipeline for specifying, validating, rendering, and executing active inference generative models. |
 | Active Inference Ontology | `ActiveInferenceInstitute/Active_Inference_Ontology` | release v5, `main` = `0e127a5b5ed5db33a9fdd06be65c1dfca730dcf4`; bridge artifact `GNN/act_inf_ontology_terms.json` SHA-256 `b19e3d4c70cb7d47276978f4b1f21777089243f6a8514e86656b9e15f639656a` (64 declared labels, 12 resolved, 52 unresolved) | Controlled vocabulary of active inference and FEP concepts (429 terms, 238 typed relations) with a generated GNN vocabulary bridge. |
 | ATLAS | `ActiveInferenceInstitute/ATLAS` | `main` | Question-oriented discovery over entity, pattern, and typed-relationship graphs. |
 | AEOS | this repository | release v1.0.0 | Domain ontology of active and informational entities, roles, affordances, states, and interaction motifs in scientific ecosystems. |
@@ -36,7 +38,8 @@ directly comparable with that artifact.
   `state-internal` to `term-internal-state`, and `state-sense` to
   `term-sense-state`. No other AEOS record resolves.
 - **AEOS vs. GNN's annotation surface.** 0 of the 71 AEOS records match any of
-  the 64 labels GNN declares for `ActInfOntologyAnnotation` (Step 10).
+  the 64 labels GNN declares for `ActInfOntologyAnnotation` (Step 10), at
+  `v5.0.3` and again at `v6.0.0` (2026-12-06).
 
 ## What is not claimed
 

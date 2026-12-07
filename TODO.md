@@ -71,7 +71,11 @@ by `./run.sh measure`.
 
 ### Open after this pass
 
-- **Re-measure the GNN overlap at the current pin.** `docs/reference/ecosystem.md`
+- [x] **Re-measure the GNN overlap at the current pin.** Done 2026-12-06 at
+  `v6.0.0` (`574a43ed`): the pinned `src/gnn/ontology/act_inf_ontology_terms.json`
+  is byte-identical to `v5.0.3`, and 0 of 71 AEOS records match its 64 labels
+  under the documented rule; `docs/reference/ecosystem.md` names the new revision.
+  Original item: `docs/reference/ecosystem.md`
   records 0 of 71 AEOS labels matching GNN's 64 declared annotation labels at
   `v5.0.3` (`8f293d9`) and says those rows have not been re-measured at the
   current pin. The pin is now `v5.1.0` (`75c834bd`); the pinned revision's
