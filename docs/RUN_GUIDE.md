@@ -91,3 +91,23 @@ are the acceptance gate; neither this guide nor a PR claims hosted CI passed.
 Generated v3 metrics separate current evidence from complete retained v2 observations. Content, membership, command/environment identity and runner implementation bind current observations; HEAD is descriptive, host Python names the measurement driver, and generated outputs do not fingerprint themselves.
 
 `--record PATH --historical --output-dir PATH` preserves old observations without executing or promoting them. `ci-project` can be explicitly null/unmeasured. Actual current measurements require final source/docs plus all admitted tools/network/runtime; missing evidence and failures are not speedups. See [the generated evidence contract](_generated/README.md).
+
+### Publishing a measurement
+
+A *current* observation binds the content of the whole tree, so it stays valid
+only until the next commit: after that `./run.sh docs` reports source drift.
+Publish routine measurements as **historical** observations instead:
+
+```bash
+# 1. Commit the change you want to measure; start from a clean tree.
+out="$(mktemp -d)"
+# 2. Measure every arm, writing the snapshot outside docs/_generated/.
+python scripts/gate_metrics.py --measure --output-dir "$out"
+# 3. Append it to the tracked history without relabelling it as current.
+python scripts/gate_metrics.py --record "$out/gate-metrics.json" --historical
+# 4. Confirm the docs gate still passes, then commit docs/_generated/gate-metrics.{json,md}.
+./run.sh docs
+```
+
+Keep a current observation (step 2 with the default output directory) only on
+a release commit that nothing else will follow before the tag.
