@@ -17,7 +17,8 @@
 5. Review the generated JSON and record your source, version, differences, and
    attribution in the release manifest.
 
-The build does not call Coda, GitHub, Zenodo, or any other network service.
+The build does not call Superhuman Docs, GitHub, Zenodo, or any other network
+service.
 Forks may keep the interactive link as an upstream reference while maintaining
 their own validated local data.
 

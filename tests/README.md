@@ -16,7 +16,7 @@ with `./run.sh setup`, then run `./run.sh test` from the repository root;
 
 | [`test_gate_metrics.py`](test_gate_metrics.py) | Historical/current metric identity, preserved observations, and source-drift refusal. |
 
-No test needs a network service, Coda, GitHub, Zenodo, or an external
+No test needs a network service, Superhuman Docs, GitHub, Zenodo, or an external
 application. The release-checks tests exercise the non-rendering checks; the
 rendering path additionally needs the external tools listed in
 [`scripts/README.md`](../scripts/README.md).
