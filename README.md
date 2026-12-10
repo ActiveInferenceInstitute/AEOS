@@ -28,7 +28,7 @@ consumed without access to an external application.
 | [`paper/`](paper/) | Retained standalone and historical publication artifacts. |
 | [`archive/`](archive/) | Preserved 2022/v2 source artifacts. |
 
-The interactive reference is [AEOS on Coda](https://coda.io/@active-inference-institute/active-entity-ontology-for-science-aeos).
+The interactive reference is [AEOS on Superhuman Docs](https://coda.io/@active-inference-institute/active-entity-ontology-for-science-aeos).
 The published paper is [An Active Inference Ontology for Decentralized Science](https://doi.org/10.5281/zenodo.7484994).
 
 ## Related surfaces
