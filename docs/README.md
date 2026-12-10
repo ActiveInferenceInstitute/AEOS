@@ -25,8 +25,8 @@ Measured facts live in one place: [`_generated/`](_generated/README.md). Guides
 link it instead of repeating a count or a duration, and its files come from a
 script rather than an edit.
 
-The local source file is authoritative for repository builds. The Coda page is
-an interactive reference and the DOI is the publication record. Artifact-level
+The local source file is authoritative for repository builds. The Superhuman
+Docs page is an interactive reference and the DOI is the publication record. Artifact-level
 rendering notes live in [`../paper/README.md`](../paper/README.md), and the
 release and accessibility scripts are described in
 [`../scripts/README.md`](../scripts/README.md).

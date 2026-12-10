@@ -5,8 +5,8 @@ with an AEOS ontology source. Install the package (see the repository
 [`README.md`](../../README.md)) to get the `aeos` console script; the same
 interface is available as `python -m aeos` or `python -m aeos.cli`.
 
-All commands operate on local files only. None of them call Coda, GitHub,
-Zenodo, or any network service.
+All commands operate on local files only. None of them call Superhuman Docs,
+GitHub, Zenodo, or any network service.
 
 ## Common options
 
