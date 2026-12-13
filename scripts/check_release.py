@@ -11,6 +11,7 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+from xml.etree import ElementTree
 
 import yaml
 from gate_metrics import OBSERVATION_SCHEMA, normalize
@@ -344,6 +345,54 @@ def _paper_headings(source: Path) -> list[str]:
     return [re.sub(r"[#\s]+", " ", line).strip() for line in text.splitlines() if re.match(r"^#{1,2} ", line)]
 
 
+def check_local_credits(failures: list[str], root: Path | None = None) -> None:
+    """Check the current paper only, preserving the separate 2022 publication record."""
+    root = ROOT if root is None else root
+    manuscript = root / "docs" / "manuscript"
+    try:
+        config = yaml.safe_load((manuscript / "config.yaml").read_text(encoding="utf-8"))
+        _, front, _ = (manuscript / "01_aeos.md").read_text(encoding="utf-8").split("---\n", 2)
+        metadata = yaml.safe_load(front)
+        (author,) = config["authors"]
+        name, affiliation = author["name"], author["affiliation"]
+        if any(not isinstance(value, str) or not value.strip() for value in (name, affiliation)):
+            raise ValueError("the current author and affiliation must be nonempty text")
+        if (name, affiliation) != (metadata["author"], metadata["affiliation"]) or name == affiliation:
+            raise ValueError("the author and affiliation must agree across sources and have distinct values")
+    except (OSError, ValueError, TypeError, KeyError, yaml.YAMLError) as error:
+        fail(f"invalid local manuscript credits: {error}", failures)
+        return
+
+    for suffix in ("html", "docx", "pdf"):
+        path = root / "paper" / f"aeos-local.{suffix}"
+        try:
+            if suffix == "html":
+                html = path.read_text(encoding="utf-8")
+                creators = re.findall(r'<meta name="author" content="([^"]+)"', html)
+                visible = _html_text(path)
+            elif suffix == "docx":
+                with zipfile.ZipFile(path) as archive:
+                    properties = ElementTree.fromstring(archive.read("docProps/core.xml"))
+                    creators = [node.text for node in properties.findall(".//{*}creator")]
+                visible = _docx_text(path)
+            else:
+                if not path.is_file():
+                    raise FileNotFoundError(path.name)
+                info = subprocess.run(
+                    ["pdfinfo", str(path)], check=True, text=True, capture_output=True, timeout=60
+                )
+                creators = re.findall(r"^Author:[ \t]+(.+)$", info.stdout, re.MULTILINE)
+                visible = _extract_pdf_text(path).split("\f", 1)[0]
+        except (OSError, KeyError, RuntimeError, ElementTree.ParseError, zipfile.BadZipFile, subprocess.SubprocessError) as error:
+            fail(f"cannot read credits from {path.name}: {error}", failures)
+            continue
+        if creators != [name]:
+            fail(f"{path.name} must name {name} alone as creator", failures)
+        opening = _normalize(visible).partition("publication note")[0]
+        if _normalize(name) not in opening or _normalize(affiliation) not in opening:
+            fail(f"{path.name} must display the author and affiliation in its opening", failures)
+
+
 def check_paper_freshness(failures: list[str], root: Path | None = None) -> None:
     """Verify maintained publication exports reflect the current source.
 
@@ -495,6 +544,7 @@ def main() -> int:
     check_pdf_text(failures)
     check_docx_accessibility(failures)
     check_html_accessibility(failures)
+    check_local_credits(failures)
     check_paper_freshness(failures)
     check_rendering(failures)
     check_archive_pdfs(failures)

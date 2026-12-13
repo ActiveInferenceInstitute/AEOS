@@ -4,6 +4,7 @@ import hashlib
 import json
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import check_release
 import gate_metrics
+import render_standalone
 
 needs_pdftotext = pytest.mark.skipif(
     shutil.which("pdftotext") is None,
@@ -110,6 +112,78 @@ def test_release_digests_require_all_listed_files(tmp_path: Path) -> None:
     failures: list[str] = []
     check_release.check_release_digests(failures, root=tmp_path)
     assert any("omit listed files" in message for message in failures)
+
+
+@needs_pdftotext
+@pytest.mark.skipif(shutil.which("pdfinfo") is None, reason="Poppler pdfinfo is unavailable")
+def test_maintained_creators_match_the_personal_byline() -> None:
+    failures: list[str] = []
+    check_release.check_local_credits(failures)
+    assert failures == []
+
+
+def test_author_and_affiliation_are_distinct_in_current_html_and_word(tmp_path: Path) -> None:
+    for filename in ("config.yaml", "01_aeos.md"):
+        source = Path("docs/manuscript") / filename
+        (tmp_path / source).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / source, tmp_path / source)
+    paper = tmp_path / "paper"
+    paper.mkdir()
+    for suffix in ("docx", "html"):
+        filename = f"aeos-local.{suffix}"
+        shutil.copyfile(ROOT / "paper" / filename, paper / filename)
+    failures: list[str] = []
+    check_release.check_local_credits(failures, root=tmp_path)
+    assert len(failures) == 1 and "aeos-local.pdf" in failures[0]
+
+    html = paper / "aeos-local.html"
+    html.write_text(
+        html.read_text(encoding="utf-8").replace(
+            'content="Daniel Ari Friedman"', 'content="Active Inference Institute"'
+        ),
+        encoding="utf-8",
+    )
+    docx = paper / "aeos-local.docx"
+    with zipfile.ZipFile(ROOT / "paper" / docx.name) as src, zipfile.ZipFile(docx, "w") as dest:
+        for entry in src.infolist():
+            body = src.read(entry)
+            if entry.filename == "docProps/core.xml":
+                body = body.replace(b"Daniel Ari Friedman", b"Active Inference Institute")
+            dest.writestr(entry, body)
+    failures.clear()
+    check_release.check_local_credits(failures, root=tmp_path)
+    assert any("aeos-local.docx" in issue and "creator" in issue for issue in failures)
+    assert any("aeos-local.html" in issue and "creator" in issue for issue in failures)
+
+
+def test_active_text_rejects_a_backlog_path_outside_a_measurement(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(check_release, "ROOT", tmp_path)
+    metrics = tmp_path / "docs" / "_generated" / "gate-metrics.json"
+    metrics.parent.mkdir(parents=True)
+    task = "TO" + "DO"
+    metrics.write_text(
+        json.dumps({"path": task + ".md", "note": task}, indent=2),
+        encoding="utf-8",
+    )
+
+    failures: list[str] = []
+    check_release.check_active_text(failures)
+    assert len(failures) == 2
+    assert any("gate metrics JSON could not be scanned" in failure for failure in failures)
+    assert any(f"prohibited authored term {task.lower()!r}" in failure for failure in failures)
+
+
+def test_standalone_reader_binds_current_affiliation_and_paper_relative_links(tmp_path: Path) -> None:
+    source = ROOT / "docs" / "manuscript" / "01_aeos.md"
+    reader, _ = render_standalone.prepare_source(source)
+    assert "*Affiliation* Active Inference Institute" in reader
+    assert "](../docs/reference/data-contract.md)" in reader
+    assert "10.5281/zenodo.7484994" in reader and "[@original]" not in reader
+    with pytest.raises(FileExistsError):
+        render_standalone.render(tmp_path)
+    assert not list(tmp_path.iterdir())
 
 
 def test_active_text_accepts_only_the_backlog_path_in_measured_input_bindings(tmp_path, monkeypatch):
