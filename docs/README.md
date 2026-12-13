@@ -33,3 +33,10 @@ published paper. See the [rendering notes](../paper/README.md) and the
 ## Manuscript
 
 [Paper source and template render instructions](manuscript/README.md).
+
+## Which ontology edition defines this entity?
+
+Find an entity in the [maintained ontology description](manuscript/01_aeos.md), then
+use the [edition record](manuscript/README.md) to distinguish the current export from
+the archived paper. Follow a relation by its endpoint identifiers. A matching display
+label alone cannot establish that the same entity was retained.
