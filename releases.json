@@ -36,18 +36,18 @@
         "algorithm": "sha256",
         "recorded": "2026-12-13",
         "files": {
-          "docs/manuscript/01_aeos.md": "eff0b01ac9b527ea5341f934f8e626094a2d918fd7673fe8c565b0f2a6537259",
+          "docs/manuscript/01_aeos.md": "7d2558f92d4d85f29fbafbb10a1510d5191163bc5be3be9f6365c71048b869cd",
           "data/aeos.yaml": "25ed57c35edb54a87e814bf529f913f35cef2c5a9c14da660057741d3fd058ea",
           "schema/aeos.schema.json": "d44f16575183ca6b7245153023c8a796ed2c17f2830dabf1fdec3e0228e1446b",
           "aeos.json": "9495529828f3a04ff5d644164cd5e97f7acfedca5df29a964f50dd6ebc2e36dd",
-          "paper/aeos-local.pdf": "f5ed1adb576694033e0b2a32251196f7e2e87ddd12be2093ce4ed81e04269837",
-          "paper/aeos-local.docx": "340ec3ed9be84c96a71edc4fe3eacbb797b9ff8b2fbd39ec78773246efae68ec",
-          "paper/aeos-local.html": "e40e74efd8e5a4c72c78a79b1321ba894e4cf36ef9c7bb8b44e7593ff8c25da0",
+          "paper/aeos-local.pdf": "75875ad504dc463fe07e907a38916c97a226d400e93d4ea7cdf5fea1fec84e2d",
+          "paper/aeos-local.docx": "d61ffdb394747b74577893212b6eb322b918b44a4f9172529a329c075e850c4a",
+          "paper/aeos-local.html": "7e8adedaefa5aba35042225a50e2e5509d00b7982b817e63138cc1134a9da1d8",
           "paper/aeos-2022-v2.pdf": "caa19b14e582aca26d650cca9bf4f7c3e682a60bdf1188d4af349f2281b927f7",
           "paper/aeos-2022-v2.docx": "36974341df5459fa1c5784d654c4bd538ed11bb2f80ebe31c99a278923b90022"
         }
       },
-      "notes": "Initial repository-owned, explicitly referenced AEOS model derived from the published definitions and interactive motifs. The release gate verifies source and artifact digests. On 2026-11-27 the source moved into docs/manuscript for template rendering. On 2026-12-13 the manuscript source distinguished the author from his institutional affiliation. The standalone PDF bytes remain the qpdf-normalized copy prepared on 2026-11-01; qpdf 11.x and 12.x both accept the file."
+      "notes": "Initial repository-owned, explicitly referenced AEOS model derived from the published definitions and interactive motifs. The release gate verifies source and artifact digests. On 2026-11-27 the source moved into docs/manuscript for template rendering. On 2026-12-13 the manuscript source distinguished the author from his institutional affiliation. The current standalone PDF, DOCX and HTML carry the personal byline and a separate affiliation. The 2022/v2 files retain their original digests."
     },
     {
       "version": "paper-2022-v2",
