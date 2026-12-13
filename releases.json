@@ -10,7 +10,12 @@
       "sourceFiles": [
         "data/aeos.yaml",
         "schema/aeos.schema.json",
-        "docs/manuscript/01_aeos.md"
+        "docs/manuscript/01_aeos.md",
+        "docs/manuscript/config.yaml",
+        "docs/manuscript/front_roles.md",
+        "docs/manuscript/front_inventory.md",
+        "scripts/manuscript_art.py",
+        "scripts/render_standalone.py"
       ],
       "generatedFiles": [
         "aeos.json",
@@ -18,7 +23,11 @@
         "paper/aeos-local.docx",
         "paper/aeos-local.html",
         "paper/aeos-2022-v2.pdf",
-        "paper/aeos-2022-v2.docx"
+        "paper/aeos-2022-v2.docx",
+        "docs/manuscript/figures/cover.png",
+        "docs/manuscript/figures/figure_registry.json",
+        "docs/manuscript/figures/inventory.png",
+        "docs/manuscript/figures/roles.png"
       ],
       "counts": {
         "entityClasses": 2,
@@ -40,14 +49,23 @@
           "data/aeos.yaml": "25ed57c35edb54a87e814bf529f913f35cef2c5a9c14da660057741d3fd058ea",
           "schema/aeos.schema.json": "d44f16575183ca6b7245153023c8a796ed2c17f2830dabf1fdec3e0228e1446b",
           "aeos.json": "9495529828f3a04ff5d644164cd5e97f7acfedca5df29a964f50dd6ebc2e36dd",
-          "paper/aeos-local.pdf": "75875ad504dc463fe07e907a38916c97a226d400e93d4ea7cdf5fea1fec84e2d",
-          "paper/aeos-local.docx": "d61ffdb394747b74577893212b6eb322b918b44a4f9172529a329c075e850c4a",
-          "paper/aeos-local.html": "7e8adedaefa5aba35042225a50e2e5509d00b7982b817e63138cc1134a9da1d8",
+          "paper/aeos-local.pdf": "140ea4ebac03329a2d50df1a3b003f80367954c2891298b07749acda9529269e",
+          "paper/aeos-local.docx": "a4c7dc6806a58f6ae71885b73fdb9d74af2bf9a4f5f8fed66061697d6c1a37dd",
+          "paper/aeos-local.html": "5b72b1680be3e192efee4a5ee7b6aae56254d4c894fb6d661f30d97b6c501b23",
           "paper/aeos-2022-v2.pdf": "caa19b14e582aca26d650cca9bf4f7c3e682a60bdf1188d4af349f2281b927f7",
-          "paper/aeos-2022-v2.docx": "36974341df5459fa1c5784d654c4bd538ed11bb2f80ebe31c99a278923b90022"
+          "paper/aeos-2022-v2.docx": "36974341df5459fa1c5784d654c4bd538ed11bb2f80ebe31c99a278923b90022",
+          "docs/manuscript/config.yaml": "1026c4ee49604fc115cd44770ea0307d3b93e7ed33920669cbe2117e32ee3d87",
+          "docs/manuscript/front_roles.md": "75afb971371bba7a3856104e7aee0dd8605a60e1598805ff0ab772c21d344b2d",
+          "docs/manuscript/front_inventory.md": "cdae75832907873a8d2457be04abc89ec7259137616745bc1a6e0a7a54bd6127",
+          "scripts/manuscript_art.py": "8ebb33c89294ed6c4f228bd94926f2885ea479acae2b9a45f34fc1fb763e91c3",
+          "scripts/render_standalone.py": "cccddf568b48624497edd6d080683652e7aa85f76d04e5a8e6d068961e1fc066",
+          "docs/manuscript/figures/cover.png": "0dd9ffaf3e75af66fd00e58af9acb44786d3ef5728f5abf39b8dc0a7e55a1d69",
+          "docs/manuscript/figures/figure_registry.json": "b4a8fb4ab377d3c9aa652fa05ed8c48fab4d07d7e7fd2d34593ff196da8cb0b8",
+          "docs/manuscript/figures/inventory.png": "dbf065e4637d6255d8bfc882faa4d4f5b23e73acf6bb805021fd6f6112d4c747",
+          "docs/manuscript/figures/roles.png": "c3689bc2b6a1b43ffd0848e78ac4d45566878d47754a328e13401c00a6360b23"
         }
       },
-      "notes": "Initial repository-owned, explicitly referenced AEOS model derived from the published definitions and interactive motifs. The release gate verifies source and artifact digests. On 2026-11-27 the source moved into docs/manuscript for template rendering. On 2026-12-13 the manuscript source distinguished the author from his institutional affiliation. The current standalone PDF, DOCX and HTML carry the personal byline and a separate affiliation. The 2022/v2 files retain their original digests."
+      "notes": "Initial repository-owned, explicitly referenced AEOS model derived from the published definitions and interactive motifs. The release gate verifies source and artifact digests. On 2026-11-27 the source moved into docs/manuscript for template rendering. On 2026-12-13 the manuscript source distinguished the author from his institutional affiliation. The current standalone PDF, DOCX and HTML carry the personal byline and a separate affiliation. The 2022/v2 files retain their original digests. The current editions share a funding illustration and two graphical abstracts tied to the versioned examples."
     },
     {
       "version": "paper-2022-v2",
