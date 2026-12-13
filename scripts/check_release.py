@@ -13,6 +13,7 @@ import zipfile
 from pathlib import Path
 
 import yaml
+from gate_metrics import OBSERVATION_SCHEMA, normalize
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -435,6 +436,28 @@ def _ignored_parts(parts: tuple[str, ...]) -> bool:
     return bool({".git", "archive", "output"}.intersection(parts)) or any(part.startswith(".venv") for part in parts)
 
 
+def _unique_json_object(items: list[tuple[str, object]]) -> dict[str, object]:
+    value = dict(items)
+    if len(value) != len(items):
+        raise ValueError("duplicate key in gate metrics JSON")
+    return value
+
+
+def _gate_metrics_scan_text(text: str) -> str:
+    """Exclude the recorded backlog filename, leaving every other field in the scan."""
+    report = normalize(json.loads(text, object_pairs_hook=_unique_json_object))
+    for measurement in (report["current"], *report["history"]):
+        observation = measurement
+        while observation is not None:
+            binding = observation.get("input_binding")
+            if observation["schema"] == OBSERVATION_SCHEMA and binding is not None:
+                for entry in binding["files"]:
+                    if entry["path"] == "TODO.md":
+                        entry["path"] = ""
+            observation = observation.get("baseline")
+    return json.dumps(report, ensure_ascii=False)
+
+
 def check_active_text(failures: list[str]) -> None:
     for path in ROOT.rglob("*"):
         if not path.is_file() or path.suffix.lower() not in ACTIVE_TEXT_SUFFIXES:
@@ -443,12 +466,19 @@ def check_active_text(failures: list[str]) -> None:
             continue
         if path == Path(__file__).resolve():
             continue
-        if path.relative_to(ROOT).as_posix() in ACTIVE_TEXT_EXEMPT_PATHS:
+        relative = path.relative_to(ROOT).as_posix()
+        if relative in ACTIVE_TEXT_EXEMPT_PATHS:
             continue
-        text = path.read_text(encoding="utf-8", errors="ignore").lower()
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if relative == "docs/_generated/gate-metrics.json":
+            try:
+                text = _gate_metrics_scan_text(text)
+            except (KeyError, TypeError, ValueError) as error:
+                fail(f"gate metrics JSON could not be scanned: {error}", failures)
+        text = text.lower()
         for term in FORBIDDEN_TERMS:
             if re.search(rf"\b{re.escape(term)}\b", text):
-                fail(f"prohibited authored term {term!r} found in {path.relative_to(ROOT)}", failures)
+                fail(f"prohibited authored term {term!r} found in {relative}", failures)
 
 
 def main() -> int:
