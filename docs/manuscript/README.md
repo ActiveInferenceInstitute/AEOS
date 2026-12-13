@@ -1,5 +1,9 @@
 # Active Entity Ontology for Science (AEOS)
 
+**Daniel Ari Friedman**
+
+Active Inference Institute
+
 The [maintained Markdown source](01_aeos.md) describes the AEOS ontology,
 its explicit model of scientific entities, and reproducible use of the
 versioned source and export. The published 2022/v2 paper remains identified
@@ -7,6 +11,10 @@ by [DOI 10.5281/zenodo.7484994](https://doi.org/10.5281/zenodo.7484994).
 The [publication artifact notes](../../paper/README.md) describe the historical
 files and the retained standalone exports. The [documentation hub](../README.md)
 links to the operating guides.
+
+The author and affiliation in [config.yaml](config.yaml) must match the front
+matter in the Markdown source. The release gate checks both sources against
+the visible opening and creator metadata of each [standalone edition](../../paper/README.md).
 
 ## Render and validate
 

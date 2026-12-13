@@ -27,6 +27,7 @@ single descriptive document title.
 
 The release gate (`python scripts/check_release.py`) also verifies that the
 maintained exports stay fresh against their sources: `paper/aeos-local.*` must
+identify the author alone in the creator field, show the affiliation separately and
 contain every current heading and identity token from [`docs/manuscript/01_aeos.md`](../manuscript/01_aeos.md), and
 `paper/aeos-2022-v2.pdf` must remain content-faithful to the archived 2022/v2
 source PDF. This prevents a stale maintained paper from silently passing as
