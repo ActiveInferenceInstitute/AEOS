@@ -76,7 +76,7 @@ aeos build --check
 
 The generated [`../aeos.json`](../../aeos.json) contains the source collections
 and a derived graph of typed nodes and edges. See
-[`../docs/data-contract.md`](../reference/data-contract.md) for the stable contract.
+[`../docs/reference/data-contract.md`](../reference/data-contract.md) for the stable contract.
 
 # Attribution
 
