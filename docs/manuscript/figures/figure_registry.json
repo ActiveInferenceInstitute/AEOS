@@ -1,0 +1,38 @@
+{
+  "figures": [
+    {
+      "alt_text": "A team publishes a grant and seeks funding. Both the funding agency and the DAO assess the grant and send a fungible asset. Only the DAO motif adds a governance step.",
+      "filename": "cover.png",
+      "generated_by": "scripts/manuscript_art.py",
+      "label": "fig:cover",
+      "png_sha256": "0dd9ffaf3e75af66fd00e58af9acb44786d3ef5728f5abf39b8dc0a7e55a1d69",
+      "source_sha256": {
+        "aeos.json": "9495529828f3a04ff5d644164cd5e97f7acfedca5df29a964f50dd6ebc2e36dd",
+        "scripts/manuscript_art.py": "8ebb33c89294ed6c4f228bd94926f2885ea479acae2b9a45f34fc1fb763e91c3"
+      }
+    },
+    {
+      "alt_text": "In the centralized example a journal publisher requests scientific review from a research investigator. The investigator then publishes a knowledge artifact with the publisher as target.",
+      "filename": "roles.png",
+      "generated_by": "scripts/manuscript_art.py",
+      "label": "fig:roles",
+      "png_sha256": "c3689bc2b6a1b43ffd0848e78ac4d45566878d47754a328e13401c00a6360b23",
+      "source_sha256": {
+        "aeos.json": "9495529828f3a04ff5d644164cd5e97f7acfedca5df29a964f50dd6ebc2e36dd",
+        "scripts/manuscript_art.py": "8ebb33c89294ed6c4f228bd94926f2885ea479acae2b9a45f34fc1fb763e91c3"
+      }
+    },
+    {
+      "alt_text": "Paired examples exist for five areas. Cryptographic relationship is an area of concern without a dedicated motif. Step counts describe the model and give no evidence of execution time.",
+      "filename": "inventory.png",
+      "generated_by": "scripts/manuscript_art.py",
+      "label": "fig:inventory",
+      "png_sha256": "dbf065e4637d6255d8bfc882faa4d4f5b23e73acf6bb805021fd6f6112d4c747",
+      "source_sha256": {
+        "aeos.json": "9495529828f3a04ff5d644164cd5e97f7acfedca5df29a964f50dd6ebc2e36dd",
+        "scripts/manuscript_art.py": "8ebb33c89294ed6c4f228bd94926f2885ea479acae2b9a45f34fc1fb763e91c3"
+      }
+    }
+  ],
+  "schema_version": "manuscript_figures_v1"
+}

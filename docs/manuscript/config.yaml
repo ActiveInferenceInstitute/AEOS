@@ -1,6 +1,12 @@
 paper:
   title: "Active Entity Ontology for Science (AEOS)"
   subtitle: "A portable, versioned model for scientific entities and interaction motifs"
+  cover:
+    image: figures/cover.png
+    alt: "A team publishes a grant and seeks funding. Both the funding agency and the DAO assess the grant and send a fungible asset. Only the DAO motif adds a governance step."
+  frontmatter:
+    - front_roles.md
+    - front_inventory.md
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -30,3 +36,9 @@ render:
     slides: false
     docx: false
     epub: false
+
+rendering:
+  section_breaks: false
+  include_date: false
+  cover_height_fraction: 0.55
+  front_matter_figure_height_fraction: 0.72

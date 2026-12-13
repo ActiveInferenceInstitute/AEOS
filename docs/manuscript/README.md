@@ -16,6 +16,19 @@ The author and affiliation in [config.yaml](config.yaml) must match the front
 matter in the Markdown source. The release gate checks both sources against
 the visible opening and creator metadata of each [standalone edition](../../paper/README.md).
 
+## Reading the opening figures
+
+The cover follows the two funding sequences in [the ontology export](../../aeos.json). The graphical abstracts decode the centralized publishing
+example and compare ordered step counts across all areas. Both the combined and
+standalone readers use the same opening artwork.
+
+The [drawing script](../../scripts/manuscript_art.py) checks the
+[figure registry](./figures/figure_registry.json) and stages the
+three original illustrations in the disposable checkout. Run the same script
+with `--draw` in the pinned template environment to rebuild the artwork
+after reviewing changes. Inspect the images, source hashes, captions and
+alternative text before accepting a new registry.
+
 ## Render and validate
 
 Run from a disposable checkout of this repository with Git, uv, a supported Python,
@@ -33,6 +46,7 @@ cd "$renderer_checkout"
 uv sync --locked --no-default-groups
 mkdir -p projects/working
 ln -s "$source_checkout" "projects/working/$project"
+uv run --no-sync python "$source_checkout/scripts/manuscript_art.py"
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project "working/$project"
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "working/$project"
 ```

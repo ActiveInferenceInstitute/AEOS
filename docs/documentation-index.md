@@ -45,4 +45,6 @@ the code they describe.
 - [`manuscript/99_references.md`](manuscript/99_references.md)
 - [`manuscript/AGENTS.md`](manuscript/AGENTS.md)
 - [`manuscript/README.md`](manuscript/README.md)
+- [Reading a publishing motif](manuscript/front_roles.md)
+- [Comparing the interaction motifs](manuscript/front_inventory.md)
 - [`manuscript/preamble.md`](manuscript/preamble.md)
