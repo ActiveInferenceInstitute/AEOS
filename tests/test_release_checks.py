@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import check_release
+import gate_metrics
 import render_standalone
 
 needs_pdftotext = pytest.mark.skipif(
@@ -155,19 +156,24 @@ def test_author_and_affiliation_are_distinct_in_current_html_and_word(tmp_path: 
     assert any("aeos-local.html" in issue and "creator" in issue for issue in failures)
 
 
-def test_measurement_input_filename_is_not_authored_prose(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_active_text_rejects_a_backlog_path_outside_a_measurement(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(check_release, "ROOT", tmp_path)
     metrics = tmp_path / "docs" / "_generated" / "gate-metrics.json"
     metrics.parent.mkdir(parents=True)
     task = "TO" + "DO"
-    metrics.write_text(json.dumps({"path": task + ".md"}, indent=2), encoding="utf-8")
+    metrics.write_text(
+        json.dumps({"path": task + ".md", "note": task}, indent=2),
+        encoding="utf-8",
+    )
+
     failures: list[str] = []
     check_release.check_active_text(failures)
-    assert failures == []
+    assert len(failures) == 2
+    assert any("gate metrics JSON could not be scanned" in failure for failure in failures)
+    assert any(f"prohibited authored term {task.lower()!r}" in failure for failure in failures)
 
-    metrics.write_text(json.dumps({"path": task + ".md", "note": task}, indent=2), encoding="utf-8")
-    check_release.check_active_text(failures)
-    assert len(failures) == 1 and task.lower() in failures[0]
 
 def test_standalone_reader_binds_current_affiliation_and_paper_relative_links(tmp_path: Path) -> None:
     source = ROOT / "docs" / "manuscript" / "01_aeos.md"
@@ -178,3 +184,39 @@ def test_standalone_reader_binds_current_affiliation_and_paper_relative_links(tm
     with pytest.raises(FileExistsError):
         render_standalone.render(tmp_path)
     assert not list(tmp_path.iterdir())
+
+
+def test_active_text_accepts_only_the_backlog_path_in_measured_input_bindings(tmp_path, monkeypatch):
+    monkeypatch.setattr(check_release, "ROOT", tmp_path)
+    backlog = "TO" + "DO.md"
+    binding = {"files": [{"path": backlog, "sha256": "a" * 64, "mode": 420}]}
+    binding["sha256"] = hashlib.sha256(json.dumps(binding, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    observation = {
+        "schema": gate_metrics.OBSERVATION_SCHEMA,
+        "measured_at": "2026-12-07T15:18:25+00:00",
+        "source_revision": "a" * 40,
+        "host": {"platform": "example", "python": "3.14", "uv": "example"},
+        "input_binding": binding,
+        "tests": {"collected": 1, "coverage_percent": 92},
+        "arms": [{"name": arm, "seconds": 1, "status": "passed"} for arm in gate_metrics.MEASURED_ARMS],
+    }
+    inventory = {"schema": gate_metrics.SCHEMA, "current": gate_metrics.unmeasured(), "history": [observation]}
+    report = tmp_path / "docs" / "_generated" / "gate-metrics.json"
+    report.parent.mkdir(parents=True)
+    report.write_text(json.dumps(inventory, indent=2), encoding="utf-8")
+
+    failures: list[str] = []
+    check_release.check_active_text(failures)
+    assert failures == []
+
+    report.write_text(json.dumps({**inventory, "unrelated": {"path": backlog}}, indent=2), encoding="utf-8")
+    check_release.check_active_text(failures)
+    assert len(failures) == 1 and failures[0].endswith("gate-metrics.json")
+
+    (tmp_path / "authored.json").write_text(json.dumps(inventory, indent=2), encoding="utf-8")
+    report.write_text(json.dumps({**inventory, "note": backlog}, indent=2), encoding="utf-8")
+    failures.clear()
+    check_release.check_active_text(failures)
+    assert len(failures) == 2
+    assert any(message.endswith("gate-metrics.json") for message in failures)
+    assert any(message.endswith("authored.json") for message in failures)
