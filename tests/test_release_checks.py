@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import check_release
+import gate_metrics
 
 needs_pdftotext = pytest.mark.skipif(
     shutil.which("pdftotext") is None,
@@ -109,3 +110,39 @@ def test_release_digests_require_all_listed_files(tmp_path: Path) -> None:
     failures: list[str] = []
     check_release.check_release_digests(failures, root=tmp_path)
     assert any("omit listed files" in message for message in failures)
+
+
+def test_active_text_accepts_only_the_backlog_path_in_measured_input_bindings(tmp_path, monkeypatch):
+    monkeypatch.setattr(check_release, "ROOT", tmp_path)
+    backlog = "TO" + "DO.md"
+    binding = {"files": [{"path": backlog, "sha256": "a" * 64, "mode": 420}]}
+    binding["sha256"] = hashlib.sha256(json.dumps(binding, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    observation = {
+        "schema": gate_metrics.OBSERVATION_SCHEMA,
+        "measured_at": "2026-12-07T15:18:25+00:00",
+        "source_revision": "a" * 40,
+        "host": {"platform": "example", "python": "3.14", "uv": "example"},
+        "input_binding": binding,
+        "tests": {"collected": 1, "coverage_percent": 92},
+        "arms": [{"name": arm, "seconds": 1, "status": "passed"} for arm in gate_metrics.MEASURED_ARMS],
+    }
+    inventory = {"schema": gate_metrics.SCHEMA, "current": gate_metrics.unmeasured(), "history": [observation]}
+    report = tmp_path / "docs" / "_generated" / "gate-metrics.json"
+    report.parent.mkdir(parents=True)
+    report.write_text(json.dumps(inventory, indent=2), encoding="utf-8")
+
+    failures: list[str] = []
+    check_release.check_active_text(failures)
+    assert failures == []
+
+    report.write_text(json.dumps({**inventory, "unrelated": {"path": backlog}}, indent=2), encoding="utf-8")
+    check_release.check_active_text(failures)
+    assert len(failures) == 1 and failures[0].endswith("gate-metrics.json")
+
+    (tmp_path / "authored.json").write_text(json.dumps(inventory, indent=2), encoding="utf-8")
+    report.write_text(json.dumps({**inventory, "note": backlog}, indent=2), encoding="utf-8")
+    failures.clear()
+    check_release.check_active_text(failures)
+    assert len(failures) == 2
+    assert any(message.endswith("gate-metrics.json") for message in failures)
+    assert any(message.endswith("authored.json") for message in failures)
