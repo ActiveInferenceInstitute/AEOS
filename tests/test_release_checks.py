@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
+import re
 import shutil
 import sys
 import zipfile
@@ -220,3 +222,36 @@ def test_active_text_accepts_only_the_backlog_path_in_measured_input_bindings(tm
     assert len(failures) == 2
     assert any(message.endswith("gate-metrics.json") for message in failures)
     assert any(message.endswith("authored.json") for message in failures)
+
+
+def test_illustrated_opening_uses_the_registered_art_in_order() -> None:
+    source = ROOT / "docs/manuscript/01_aeos.md"
+    text, _ = render_standalone.prepare_source(source)
+    registry = json.loads((source.parent / "figures/figure_registry.json").read_text())
+    opening = text.split("# Publication note")[0]
+    positions = []
+    for figure in registry["figures"]:
+        relative = "figures/" + figure["filename"]
+        assert opening.count(relative) == 1
+        assert figure["alt_text"] in opening
+        positions.append(opening.index(relative))
+    assert len(positions) == 3 and positions == sorted(positions)
+
+
+def test_stale_cover_cannot_enter_the_current_editions(tmp_path: Path) -> None:
+    paper = tmp_path / "manuscript"
+    shutil.copytree(ROOT / "docs/manuscript", paper)
+    (paper / "figures/cover.png").write_bytes(b"stale cover")
+    with pytest.raises(ValueError, match="cover.png"):
+        render_standalone.illustrated_opening(paper)
+
+def test_local_word_and_html_embed_the_same_three_pngs() -> None:
+    figures = ROOT / "docs/manuscript/figures"
+    registered = json.loads((figures / "figure_registry.json").read_text())["figures"]
+    expected = [r["png_sha256"] for r in registered]
+    html = (ROOT / "paper/aeos-local.html").read_text(encoding="utf-8")
+    payloads = re.findall(r'<img src="data:image/png;base64,([^"]+)"', html)
+    assert [hashlib.sha256(base64.b64decode(s, validate=True)).hexdigest() for s in payloads] == expected
+    with zipfile.ZipFile(ROOT / "paper/aeos-local.docx") as docx:
+        media = [name for name in docx.namelist() if name.startswith("word/media/")]
+        assert sorted(hashlib.sha256(docx.read(name)).hexdigest() for name in media) == sorted(expected)

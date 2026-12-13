@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import os
 import re
 import subprocess
@@ -14,6 +16,38 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def illustrated_opening(manuscript: Path) -> str:
+    """Use the bound template images and captions with native print page breaks."""
+    config = yaml.safe_load((manuscript / "config.yaml").read_text())["paper"]
+    manifest = json.loads((manuscript / "figures/figure_registry.json").read_text())
+    divider = (
+        "```{=latex}\n\\newpage\n```\n\n"
+        '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```'
+    )
+    pages = [("", config["cover"]["image"], config["cover"]["alt"])]
+    for name in config["frontmatter"]:
+        if not re.fullmatch(r"front_[a-z]+\.md", name):
+            raise ValueError(f"Invalid graphical abstract path: {name}")
+        heading, image = (manuscript / name).read_text().strip().split("\n\n")
+        (caption, relative), = re.findall(r"!\[([^\]]+)\]\((figures/[a-z]+\.png)\)", image)
+        pages.append((heading, relative, caption))
+    opening = []
+    for (heading, relative, alt), record in zip(pages, manifest["figures"], strict=True):
+        if relative != "figures/" + record["filename"] or not re.fullmatch(r"figures/[a-z]+\.png", relative):
+            raise ValueError(f"Invalid figure path: {relative}")
+        if alt != record["alt_text"] or hashlib.sha256((manuscript / relative).read_bytes()).hexdigest() != record["png_sha256"]:
+            raise ValueError(f"Review the registered figure and its description: {relative}")
+        if heading:
+            opening.append(heading)
+        opening.append("```{=latex}\n\\begin{center}\n```")
+        opening.append(f"![{alt}]({relative}){{width=5.5in}}")
+        opening.append("```{=latex}\n\\end{center}\n```")
+        if heading:
+            opening.append(alt)
+        opening.append(divider)
+    return "\n\n".join(opening)
 
 
 def prepare_source(source: Path) -> tuple[str, str]:
@@ -30,7 +64,8 @@ def prepare_source(source: Path) -> tuple[str, str]:
     body = re.sub(r"\]\((\.\./[^)]+)\)", link, body)
     # The standalone reader links the original DOI directly, without a bibliography.
     body = body.replace(" [@original]", "")
-    text = f"---\n{header}---\n\n*Affiliation* {metadata['affiliation']}\n{body}"
+    opening = illustrated_opening(source.parent)
+    text = f"---\n{header}---\n\n*Affiliation* {metadata['affiliation']}\n\n{opening}\n{body}"
     return text, str(int(timestamp))
 
 
@@ -54,9 +89,14 @@ def render(output: Path) -> None:
         work = Path(temp)
         result = work / "readers"
         result.mkdir()
-        command = ["pandoc", "--from=gfm", "--standalone", "--metadata=lang=en", "--syntax-highlighting=none"]
+        command = [
+            "pandoc", "--from=markdown-implicit_figures", "--standalone", "--metadata=lang=en",
+            "--syntax-highlighting=none", f"--resource-path={ROOT / 'docs/manuscript'}",
+        ]
         for suffix in ("html", "docx", "pdf"):
-            extra = ["--pdf-engine=xelatex", "--variable=geometry:margin=1in"] if suffix == "pdf" else []
+            extra = ["--pdf-engine=xelatex", "--variable=geometry:margin=1in", "--variable=fontsize:11pt"] if suffix == "pdf" else []
+            if suffix == "html":
+                extra = ["--embed-resources"]
             destination = result / "aeos-local.html" if suffix == "html" else work / f"raw.{suffix}"
             subprocess.run([*command, *extra, "-o", destination], env=env, input=text.encode(), check=True)
         format_word(work / "raw.docx", result / "aeos-local.docx")
