@@ -14,6 +14,13 @@ editions identify Daniel Ari Friedman as the author of the maintained manuscript
 Active Inference Institute is his affiliation. The creator fields record the
 author alone. The archived article retains its published attribution.
 
+The illustrated opening uses the same three images as the combined manuscript.
+A comparison of two funding motifs appears on the cover. The next two plates
+show the publishing example and the inventory of motifs by area. The HTML
+file embeds these images for offline use. The Word file retains alternative
+text on the pictures. For the [artwork and checks](../docs/manuscript/README.md#reading-the-opening-figures),
+use the pinned template environment when changing the source illustrations.
+
 ## Rendering the retained standalone exports
 
 For the complete combined build, use the [pinned template renderer](../docs/manuscript/README.md#render-and-validate). For the three
