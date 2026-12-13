@@ -1,7 +1,8 @@
 ---
 title: "Active Entity Ontology for Science (AEOS)"
 subtitle: "A portable, versioned model for scientific entities and interaction motifs"
-author: "Active Inference Institute"
+author: "Daniel Ari Friedman"
+affiliation: "Active Inference Institute"
 date: "2026-07-17"
 license: "CC BY 4.0"
 ---
