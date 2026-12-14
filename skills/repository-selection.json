@@ -1,34 +1,34 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "d67bd46314964895643ffecea7b97b30ca7fa322",
   "host_repository": "ActiveInferenceInstitute/AEOS",
-  "host_baseline": "1e4d10361967f806925533fddc89dc381b393828",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-trace-research-claim"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/AEOS",
-    "revision": "69d254a14685f3934b64a2a9127667ec3c1e95b7",
-    "url": "https://github.com/ActiveInferenceInstitute/AEOS/blob/69d254a14685f3934b64a2a9127667ec3c1e95b7/docs/data-contract.md",
     "direct_skills": [
       "aii-trace-research-claim"
     ],
     "prerequisite_skills": [],
+    "repository": "ActiveInferenceInstitute/AEOS",
+    "revision": "69d254a14685f3934b64a2a9127667ec3c1e95b7",
     "routes": [
       {
-        "route_id": "repo-464689438",
+        "qualification": "reference",
         "revision": "69d254a14685f3934b64a2a9127667ec3c1e95b7",
-        "url": "https://github.com/ActiveInferenceInstitute/AEOS/blob/69d254a14685f3934b64a2a9127667ec3c1e95b7/docs/data-contract.md",
+        "route_id": "repo-464689438",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-trace-research-claim"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/AEOS/blob/69d254a14685f3934b64a2a9127667ec3c1e95b7/docs/data-contract.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/AEOS/blob/69d254a14685f3934b64a2a9127667ec3c1e95b7/docs/data-contract.md"
+  },
+  "skills_source": {
+    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
