@@ -1,5 +1,5 @@
 {
-  "host_baseline": "d67bd46314964895643ffecea7b97b30ca7fa322",
+  "host_baseline": "d603d97ea780d2dbe77003d538648a93126c1d0c",
   "host_repository": "ActiveInferenceInstitute/AEOS",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -28,7 +28,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/AEOS/blob/69d254a14685f3934b64a2a9127667ec3c1e95b7/docs/data-contract.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "761c730cfb47d6cc0b775033f49716ba019447a8",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
