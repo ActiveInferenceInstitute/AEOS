@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/AEOS",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "pyproject.toml",
+    "releases.json",
+    "scripts/check_release.py"
+  ],
+  "rationale": "The calendar label identifies repository snapshots alongside the release gate that matches ontology, package and archival edition versions."
+}
