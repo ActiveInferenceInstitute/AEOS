@@ -1,13 +1,14 @@
-"""Loading, validating, building, and comparing AEOS source documents."""
+"""Loading, validating, building, comparing, and crosswalking AEOS documents."""
 
 from __future__ import annotations
 
 import copy
 import json
 import re
-from collections.abc import Callable, Iterable
+from collections import Counter
+from collections.abc import Callable, Iterable, Set
 from pathlib import Path
-from typing import IO, Any
+from typing import IO, Any, TypedDict
 
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
@@ -352,6 +353,88 @@ def build_document(document: dict[str, Any], source_label: str = "data/aeos.yaml
         "graph_edge_count": len(result["graph"]["edges"]),
     }
     return result
+
+
+class CrosswalkMapping(TypedDict):
+    """One explicit source-to-target review decision."""
+
+    source_id: str
+    target_id: str
+    relation: str
+    rationale: str
+    review_status: str
+
+
+def audit_crosswalk(
+    document: dict[str, Any],
+    mappings: Iterable[CrosswalkMapping],
+    *,
+    source_revision: str,
+    target_revision: str,
+    target_ids: Set[str],
+    retired_target_ids: Set[str],
+    exact_only: bool = False,
+) -> dict[str, Any]:
+    """Audit reviewed role and affordance mappings against local revision snapshots."""
+    if not source_revision.strip() or not target_revision.strip():
+        raise OntologyError("crosswalk-revision", "The source and target revisions must both be named.")
+
+    source_kinds = {
+        identifier: kind
+        for collection, kind in (("roles", "role"), ("affordances", "affordance"))
+        for identifier in _ids(document, collection)
+    }
+    ordered = sorted(
+        mappings,
+        key=lambda row: (
+            row["source_id"], row["target_id"], row["relation"], row["review_status"], row["rationale"]
+        ),
+    )
+    pairs = Counter((row["source_id"], row["target_id"]) for row in ordered)
+    accepted = []
+    excluded = []
+    for row in ordered:
+        source_id, target_id, relation = row["source_id"], row["target_id"], row["relation"]
+        kind = source_kinds.get(source_id)
+        issues = []
+        if kind is None:
+            issues.append("not-role-or-affordance")
+        if target_id in retired_target_ids:
+            issues.append("retired-target")
+        elif target_id not in target_ids:
+            issues.append("dangling-target")
+        if pairs[source_id, target_id] > 1:
+            issues.append("duplicate-pair")
+        if relation not in {"exact", "broader", "narrower", "related"}:
+            issues.append("invalid-relation")
+        elif exact_only and relation != "exact":
+            issues.append("not-exact")
+        if not row["rationale"].strip():
+            issues.append("missing-rationale")
+        if row["review_status"] not in {"approved", "pending", "rejected"}:
+            issues.append("invalid-review-status")
+        elif row["review_status"] != "approved":
+            issues.append("not-approved")
+
+        entry = {
+            "source_id": source_id,
+            "source_kind": kind,
+            "target_id": target_id,
+            "relation": relation,
+            "rationale": row["rationale"],
+            "review_status": row["review_status"],
+        }
+        if issues:
+            excluded.append({**entry, "issues": issues})
+        else:
+            accepted.append(entry)
+
+    return {
+        "source_revision": source_revision,
+        "target_revision": target_revision,
+        "mappings": accepted,
+        "excluded": excluded,
+    }
 
 
 def serialize(value: dict[str, Any]) -> str:

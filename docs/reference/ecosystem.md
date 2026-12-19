@@ -63,10 +63,31 @@ directly comparable with that artifact.
   `GNN/README.md` (bridge artifact and freshness contract).
 - ATLAS: `README.md` and `docs/index.md`.
 
-## If a real integration is added later
+## Optional role and affordance crosswalk
 
-Follow the ontology bridge precedent: declare the target labels as a reviewed
-input, resolve them with one explicit rule, record every unresolved label with
-a null target, and gate the projection so it cannot drift from its source. Do
-not hand-write mappings in prose or code, and do not adopt another project's
-local identifiers as canonical.
+`aeos.core.audit_crosswalk` audits user-supplied review records without changing
+AEOS or the target vocabulary. No mappings are shipped or inferred from
+labels. Use a validated AEOS source or export as `document`, and supply its
+`source_revision` along with the `target_revision` and the sets `target_ids`
+and `retired_target_ids` from the corresponding local target snapshot. The
+caller is responsible for obtaining the reviewed inputs and matching the
+snapshots to the named revisions.
+
+Each record in `mappings` has five string fields:
+
+| Field | Meaning |
+| --- | --- |
+| `source_id` | ID of an AEOS role or affordance. |
+| `target_id` | ID in the target vocabulary, without label or alias substitution. |
+| `relation` | `exact`, `broader` (the target is broader), `narrower` (the target is narrower), or `related`. |
+| `rationale` | Nonempty explanation for the reviewed relation. |
+| `review_status` | `approved`, `pending`, or `rejected`. |
+
+The separate, JSON-serializable result records both revisions. Its `mappings`
+contains only approved, resolvable records without duplicate source–target pairs;
+`excluded` retains other records with issue codes such as `dangling-target`
+and `retired-target`. Retirement takes precedence over presence in the
+target ID set. Both lists are ordered by source and target ID, independent of
+source and review input order. With `exact_only=True`, even approved non-exact
+records are excluded as `not-exact`, never reclassified. Crosswalk relations
+do not create canonical AEOS aliases or populate `aeos.json`.
