@@ -10,7 +10,9 @@ from aeos.core import (
     DEFAULT_INPUT,
     DEFAULT_OUTPUT,
     DEFAULT_SCHEMA,
+    CrosswalkMapping,
     OntologyError,
+    audit_crosswalk,
     build_document,
     diff_documents,
     load_schema,
@@ -37,6 +39,126 @@ def test_generated_graph_is_deterministic() -> None:
     first = serialize(build_document(document))
     second = serialize(build_document(copy.deepcopy(document)))
     assert first == second
+
+
+def test_crosswalk_is_stable_across_source_and_review_order() -> None:
+    document = source()
+    canonical_bytes = DEFAULT_OUTPUT.read_bytes()
+    # Review inputs for this test only; these are not Institute mapping decisions.
+    mappings: list[CrosswalkMapping] = [
+        {
+            "source_id": "role-reviewer",
+            "target_id": "term-sense-state",
+            "relation": "related",
+            "rationale": "Artifacts supplied for evaluation can be observations in a model of the reviewer.",
+            "review_status": "approved",
+        },
+        {
+            "source_id": "affordance-communicates-asynchronously-to",
+            "target_id": "term-sense-state",
+            "relation": "related",
+            "rationale": "A delivered message can be observed by its recipient; sending and sensing are distinct.",
+            "review_status": "approved",
+        },
+    ]
+    options = {
+        "source_revision": "58673e1ba05e78b26b9281ee95b6b065a414da8a",
+        "target_revision": "0e127a5b5ed5db33a9fdd06be65c1dfca730dcf4",
+        "target_ids": {"term-sense-state", "term-internal-state"},
+        "retired_target_ids": set(),
+    }
+    first = audit_crosswalk(document, mappings, **options)
+    for collection in ("roles", "affordances"):
+        document[collection].reverse()
+    assert serialize(audit_crosswalk(document, reversed(mappings), **options)) == serialize(first)
+    assert audit_crosswalk(load_source(DEFAULT_OUTPUT), mappings, **options) == first
+    assert [(row["source_id"], row["source_kind"], row["relation"]) for row in first["mappings"]] == [
+        ("affordance-communicates-asynchronously-to", "affordance", "related"),
+        ("role-reviewer", "role", "related"),
+    ]
+    assert first["excluded"] == []
+    assert (first["source_revision"], first["target_revision"]) == (
+        options["source_revision"],
+        options["target_revision"],
+    )
+    assert DEFAULT_OUTPUT.read_bytes() == canonical_bytes == serialize(build_document(document)).encode("utf-8")
+
+
+def test_crosswalk_exact_export_does_not_promote_a_broader_match() -> None:
+    # Use the same role in AEOS's source and JSON export as a genuine exact control.
+    export = load_source(DEFAULT_OUTPUT)
+    target_ids = {node["id"] for node in export["graph"]["nodes"]}
+    mappings: list[CrosswalkMapping] = [
+        {
+            "source_id": "role-research-investigator",
+            "target_id": "role-research-investigator",
+            "relation": "exact",
+            "rationale": "The same role in two representations of this revision.",
+            "review_status": "approved",
+        },
+        {
+            "source_id": "role-reviewer",
+            "target_id": "role-research-investigator",
+            "relation": "broader",
+            "rationale": "The investigator role also investigates and publishes, beyond artifact assessment.",
+            "review_status": "approved",
+        },
+    ]
+    options = {
+        "source_revision": "1.0.0",
+        "target_revision": export["ontology"]["version"],
+        "target_ids": target_ids,
+        "retired_target_ids": set(),
+    }
+    document = source()
+    assert audit_crosswalk(document, mappings, **options)["mappings"][1]["relation"] == "broader"
+    exact = audit_crosswalk(document, mappings, exact_only=True, **options)
+    assert [(row["source_id"], row["relation"]) for row in exact["mappings"]] == [
+        ("role-research-investigator", "exact"),
+    ]
+    assert exact["excluded"] == [{**mappings[1], "source_kind": "role", "issues": ["not-exact"]}]
+
+    # A conflicting exact review cannot override the recorded broader relation.
+    override: CrosswalkMapping = {**mappings[1], "relation": "exact"}
+    conflicting = audit_crosswalk(document, [*mappings, override], exact_only=True, **options)
+    assert conflicting["mappings"] == exact["mappings"]
+    assert [(row["relation"], row["issues"]) for row in conflicting["excluded"]] == [
+        ("broader", ["duplicate-pair", "not-exact"]),
+        ("exact", ["duplicate-pair"]),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("source_id", "target_id", "review_status", "issues"),
+    [
+        ("role-reviewer", "term-absent", "approved", ["dangling-target"]),
+        ("role-reviewer", "term-internal-state", "approved", ["retired-target"]),
+        ("role-reviewer", "term-sense-state", "pending", ["not-approved"]),
+        ("state-sense", "term-sense-state", "approved", ["not-role-or-affordance"]),
+    ],
+)
+def test_crosswalk_excludes_unresolvable_or_unapproved_mappings(
+    source_id: str, target_id: str, review_status: str, issues: list[str]
+) -> None:
+    audit = audit_crosswalk(
+        source(),
+        [
+            {
+                "source_id": source_id,
+                "target_id": target_id,
+                "relation": "related",
+                "rationale": "A modeling relationship, not an identifier synonym.",
+                "review_status": review_status,
+            }
+        ],
+        source_revision="1.0.0",
+        target_revision="v5",
+        target_ids={"term-internal-state", "term-sense-state"},
+        # Exercise a local retirement overlay, even if the term remains indexed.
+        retired_target_ids={"term-internal-state"},
+    )
+    assert audit["mappings"] == []
+    assert [(row["target_id"], row["issues"]) for row in audit["excluded"]] == [(target_id, issues)]
 
 
 def test_generated_graph_contains_all_nodes_and_edges() -> None:
