@@ -6,7 +6,8 @@ import copy
 import json
 import re
 from collections import Counter
-from collections.abc import Callable, Iterable, Set
+from collections.abc import Callable, Iterable
+from collections.abc import Set as AbstractSet
 from pathlib import Path
 from typing import IO, Any, TypedDict
 
@@ -371,8 +372,8 @@ def audit_crosswalk(
     *,
     source_revision: str,
     target_revision: str,
-    target_ids: Set[str],
-    retired_target_ids: Set[str],
+    target_ids: AbstractSet[str],
+    retired_target_ids: AbstractSet[str],
     exact_only: bool = False,
 ) -> dict[str, Any]:
     """Audit reviewed role and affordance mappings against local revision snapshots."""
