@@ -255,3 +255,24 @@ def test_local_word_and_html_embed_the_same_three_pngs() -> None:
     with zipfile.ZipFile(ROOT / "paper/aeos-local.docx") as docx:
         media = [name for name in docx.namelist() if name.startswith("word/media/")]
         assert sorted(hashlib.sha256(docx.read(name)).hexdigest() for name in media) == sorted(expected)
+
+
+def test_render_check_passes_a_symlink_free_output_dir(monkeypatch):
+    calls = []
+
+    class Done:
+        returncode = 0
+        stdout = ""
+        stderr = ""
+
+    def run(argv, **kwargs):
+        calls.append(argv)
+        return Done()
+
+    monkeypatch.setattr(check_release.subprocess, "run", run)
+    failures = []
+    check_release.check_rendering(failures)
+
+    assert failures == []
+    output = Path(calls[0][calls[0].index("--output-dir") + 1])
+    assert str(output) == str(output.resolve())
