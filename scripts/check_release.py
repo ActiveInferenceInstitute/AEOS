@@ -455,7 +455,12 @@ def check_rendering(failures: list[str]) -> None:
     with tempfile.TemporaryDirectory(prefix="aeos-render-check-") as output_dir:
         try:
             completed = subprocess.run(
-                [sys.executable, str(ROOT / "scripts" / "render_artifacts.py"), "--output-dir", output_dir],
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "render_artifacts.py"),
+                    "--output-dir",
+                    str(Path(output_dir).resolve()),
+                ],
                 capture_output=True,
                 text=True,
                 check=False,
