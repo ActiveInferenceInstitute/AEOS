@@ -8,7 +8,7 @@ repo:
   full_name: ActiveInferenceInstitute/AEOS
   description: A portable, versioned ontology of active and informational entities,
     roles, affordances, states, and scientific interaction motifs.
-  homepage: https://coda.io/@active-inference-institute/active-entity-ontology-for-science-aeos
+  homepage: https://activeinference.institute/projects/aeos/
 institute:
   category: ontology
   status: active
@@ -26,7 +26,7 @@ ecosystem:
   links:
     github: https://github.com/ActiveInferenceInstitute/AEOS
     website: https://www.activeinference.org
-    homepage: https://coda.io/@active-inference-institute/active-entity-ontology-for-science-aeos
+    homepage: https://activeinference.institute/projects/aeos/
 artifacts:
 - path: README.md
   kind: doc
