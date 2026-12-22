@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -408,6 +409,10 @@ def test_read_json_binary_input_raises_structured_error(tmp_path: Path) -> None:
     assert excinfo.value.code in {"unreadable-input", "json-parse"}
 
 
+@pytest.mark.skipif(
+    hasattr(os, "geteuid") and os.geteuid() == 0,
+    reason="root can read files without the read permission",
+)
 def test_read_yaml_unreadable_file_raises_structured_error(tmp_path: Path) -> None:
     locked = tmp_path / "locked.yaml"
     locked.write_text("schema_version: '1.0.0'\n", encoding="utf-8")
