@@ -48,6 +48,12 @@ def _write_or_check(output: Path, content: str, check: bool, output_format: str)
             else:
                 print(f"Generated export is missing: {output}", file=sys.stderr)
             return 1
+        except OSError as error:
+            if output_format == "json":
+                emit({"valid": False, "output": str(output), "error": "unreadable-output"})
+            else:
+                print(f"Generated export is unreadable: {output}: {error}", file=sys.stderr)
+            return 1
         if current != content:
             if output_format == "json":
                 emit({"valid": False, "output": str(output), "error": "stale-export"})

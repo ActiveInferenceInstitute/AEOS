@@ -24,6 +24,13 @@ def test_build_check_accepts_current_export(tmp_path: Path, capsys) -> None:
     assert "current" in capsys.readouterr().out
 
 
+def test_build_check_rejects_output_directory(tmp_path: Path, capsys) -> None:
+    directory = tmp_path / "export-dir"
+    directory.mkdir()
+    assert main(["build", "--output", str(directory), "--check"]) == 1
+    assert "unreadable" in capsys.readouterr().err
+
+
 def test_build_check_rejects_stale_export(tmp_path: Path, capsys) -> None:
     output = tmp_path / "aeos.json"
     assert main(["build", "--output", str(output)]) == 0

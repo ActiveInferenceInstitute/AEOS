@@ -270,6 +270,14 @@ def test_diff_reports_added_and_changed_records() -> None:
     assert "ontology" in result["changed"]["metadata"]
 
 
+def test_diff_rejects_records_without_string_ids() -> None:
+    old = source()
+    new = copy.deepcopy(old)
+    new["entity_classes"].append({"label": "Missing id"})
+    with pytest.raises(OntologyError, match="string id"):
+        diff_documents(old, new)
+
+
 def test_export_is_json_serializable() -> None:
     built = build_document(source())
     parsed = json.loads(serialize(built))
