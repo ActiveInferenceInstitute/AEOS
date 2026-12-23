@@ -487,6 +487,12 @@ def diff_documents(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
     for collection in COLLECTIONS:
         old_items = {item.get("id"): item for item in _items(old, collection)}
         new_items = {item.get("id"): item for item in _items(new, collection)}
+        identifiers = set(old_items) | set(new_items)
+        if any(not isinstance(identifier, str) for identifier in identifiers):
+            raise OntologyError(
+                "missing-id",
+                f"{collection} entries need a string id before they can be compared",
+            )
         added = sorted(set(new_items) - set(old_items))
         removed = sorted(set(old_items) - set(new_items))
         changed = sorted(
