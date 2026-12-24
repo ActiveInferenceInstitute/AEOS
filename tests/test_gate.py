@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -14,6 +15,17 @@ ROOT = Path(__file__).resolve().parents[1]
 needs_uv = pytest.mark.skipif(shutil.which("uv") is None, reason="uv is not installed")
 
 MENU = ("run.sh", "pyproject.toml", "uv.lock")
+
+
+def gate_uv_version() -> str:
+    """Return the uv release run.sh requires, so fixtures cannot drift from it."""
+    match = re.search(
+        r'^UV_GATE_VERSION="([^"]+)"',
+        (ROOT / "run.sh").read_text(encoding="utf-8"),
+        re.MULTILINE,
+    )
+    assert match, "run.sh must declare UV_GATE_VERSION"
+    return match.group(1)
 
 
 def gate_copy(destination: Path) -> Path:
@@ -44,6 +56,75 @@ def test_lock_arm_refuses_stale_lockfile(tmp_path: Path) -> None:
     assert (tmp_path / "uv.lock").read_bytes() == original_lock
 
 
+PROBE_UV = """
+import sys
+
+args = sys.argv[1:]
+if args == ["--version"]:
+    print("uv {version}")
+    raise SystemExit(0)
+raise SystemExit("unexpected external-tool boundary")
+"""
+
+FAILING_PROBE_UV = """
+import sys
+
+sys.stderr.write("boom: cannot start\\n")
+raise SystemExit(7)
+"""
+
+
+def version_probe_tree(tmp_path: Path, body: str) -> tuple[Path, dict[str, str]]:
+    """Build a gate tree whose ``uv`` is a script with the given behaviour."""
+    runner = gate_copy(tmp_path)
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    uv = tools / "uv"
+    uv.write_text("#!" + sys.executable + "\n" + body, encoding="utf-8")
+    uv.chmod(0o755)
+    environment = {**os.environ, "PATH": str(tools) + os.pathsep + os.environ["PATH"]}
+    return runner, environment
+
+
+def run_list(runner: Path, environment: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    """Run the ``list`` arm through an explicit bash."""
+    return subprocess.run(
+        ["/bin/bash", str(runner), "list"], cwd=runner.parent, env=environment,
+        capture_output=True, text=True, check=False, timeout=60,
+    )
+
+
+def test_gate_accepts_the_required_uv_version(tmp_path: Path) -> None:
+    runner, environment = version_probe_tree(tmp_path, PROBE_UV.format(version=gate_uv_version()))
+    result = run_list(runner, environment)
+    assert result.returncode == 0, result.stderr
+    assert "fast" in result.stdout
+
+
+def test_gate_refuses_a_different_uv_version(tmp_path: Path) -> None:
+    runner, environment = version_probe_tree(tmp_path, PROBE_UV.format(version="9.9.9"))
+    result = run_list(runner, environment)
+    assert result.returncode == 2
+    assert "found 9.9.9" in result.stderr
+
+
+def test_gate_reports_uv_probe_failure(tmp_path: Path) -> None:
+    runner, environment = version_probe_tree(tmp_path, FAILING_PROBE_UV)
+    result = run_list(runner, environment)
+    assert result.returncode == 3
+    assert "failed with exit 7" in result.stderr
+    assert "boom: cannot start" in result.stderr
+
+
+def test_gate_reports_absent_uv(tmp_path: Path) -> None:
+    runner = gate_copy(tmp_path)
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    result = run_list(runner, {**os.environ, "PATH": str(empty)})
+    assert result.returncode == 127
+    assert "found none on PATH" in result.stderr
+
+
 UV_BOUNDARY = r'''
 import os
 import subprocess
@@ -52,6 +133,9 @@ from pathlib import Path
 
 root = Path.cwd()
 args = sys.argv[1:]
+if args == ["--version"]:
+    print("uv __GATE_UV_VERSION__")
+    raise SystemExit(0)
 if args[:2] == ["lock", "--check"]:
     raise SystemExit(0)
 if args and args[0] in {"venv", "pip"}:
@@ -115,7 +199,10 @@ def composition_tree(tmp_path: Path) -> tuple[Path, dict[str, str]]:
     tools = tmp_path / "tools"
     tools.mkdir()
     uv = tools / "uv"
-    uv.write_text("#!" + sys.executable + "\n" + UV_BOUNDARY, encoding="utf-8")
+    uv.write_text(
+        "#!" + sys.executable + "\n" + UV_BOUNDARY.replace("__GATE_UV_VERSION__", gate_uv_version()),
+        encoding="utf-8",
+    )
     uv.chmod(0o755)
     environment = {**os.environ, "PATH": str(tools) + os.pathsep + os.environ["PATH"],
                    "PYTHONPATH": str(ROOT / "src"), "PYTHONDONTWRITEBYTECODE": "1"}

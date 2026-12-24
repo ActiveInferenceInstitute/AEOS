@@ -32,6 +32,11 @@ same change. `lock` checks freshness without installing packages.
 | `soffice` (LibreOffice), `pdfinfo`, `pdftoppm` | `release`, `render` | Generate and count page images from the maintained PDF and DOCX artifacts. |
 | `qpdf`, `pdftotext` | `release` | Validate PDF structure and published text. |
 
+Before any arm runs, `./run.sh` checks `uv` and exits with a distinct code:
+`127` when no `uv` is on `PATH`, `3` when `uv --version` fails or prints no
+version (its output is shown on stderr), and `2` when a different version is
+found.
+
 ## Arms
 
 | Arm | Command or composition | Notes |
