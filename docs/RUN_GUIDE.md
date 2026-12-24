@@ -24,7 +24,7 @@ same change. `lock` checks freshness without installing packages.
 
 | Tool | Needed by | Notes |
 | --- | --- | --- |
-| `uv` (0.13 or newer) | every arm | The workflow installs it through the pinned setup action. |
+| `uv` 0.13.6 (the exact release the gate tests) | every arm | The gate refuses any other uv version before running; `UV_GATE_VERSION` in `run.sh` holds the tested release. The workflow installs it through the pinned setup action. |
 | Python 3.12 or newer | project arms | The project declares `requires-python = ">=3.12"`. |
 | Python 3.12 by default | `gnn` | The pinned parser requires `>=3.12,<3.15`. `GNN_PYTHON` selects its own `.venv-gnn` interpreter. |
 | Python 3.14 or newer | [Template manuscript render](manuscript/README.md) | The pinned template has its own Python requirement. |
