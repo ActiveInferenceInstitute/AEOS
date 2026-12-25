@@ -4,7 +4,7 @@
 `.github/workflows/aeos.yml`. The job reads `.github/gnn-pin.json`, whose
 schema is `gnn-importer-pin/v1` and which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
-(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`).
+(`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`).
 
 The job calls `./run.sh gnn`, which materializes that revision in `.venv-gnn`
 and then runs the upstream reader it ships:
