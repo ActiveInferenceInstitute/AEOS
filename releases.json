@@ -43,12 +43,12 @@
       },
       "digests": {
         "algorithm": "sha256",
-        "recorded": "2026-12-13",
+        "recorded": "2026-12-25",
         "files": {
           "docs/manuscript/01_aeos.md": "7d2558f92d4d85f29fbafbb10a1510d5191163bc5be3be9f6365c71048b869cd",
-          "data/aeos.yaml": "25ed57c35edb54a87e814bf529f913f35cef2c5a9c14da660057741d3fd058ea",
+          "data/aeos.yaml": "9f64b487744aa56035169fff94bd393b8f7aadec40079b36e3530174311a3563",
           "schema/aeos.schema.json": "d44f16575183ca6b7245153023c8a796ed2c17f2830dabf1fdec3e0228e1446b",
-          "aeos.json": "9495529828f3a04ff5d644164cd5e97f7acfedca5df29a964f50dd6ebc2e36dd",
+          "aeos.json": "7701a062b9c6849fa4483a19b6fe68b6688db6f827b9ea232a582baf0b5c3456",
           "paper/aeos-local.pdf": "140ea4ebac03329a2d50df1a3b003f80367954c2891298b07749acda9529269e",
           "paper/aeos-local.docx": "a4c7dc6806a58f6ae71885b73fdb9d74af2bf9a4f5f8fed66061697d6c1a37dd",
           "paper/aeos-local.html": "5b72b1680be3e192efee4a5ee7b6aae56254d4c894fb6d661f30d97b6c501b23",
@@ -65,7 +65,7 @@
           "docs/manuscript/figures/roles.png": "c3689bc2b6a1b43ffd0848e78ac4d45566878d47754a328e13401c00a6360b23"
         }
       },
-      "notes": "Initial repository-owned, explicitly referenced AEOS model derived from the published definitions and interactive motifs. The release gate verifies source and artifact digests. On 2026-11-27 the source moved into docs/manuscript for template rendering. On 2026-12-13 the manuscript source distinguished the author from his institutional affiliation. The current standalone PDF, DOCX and HTML carry the personal byline and a separate affiliation. The 2022/v2 files retain their original digests. The current editions share a funding illustration and two graphical abstracts tied to the versioned examples."
+      "notes": "Initial repository-owned, explicitly referenced AEOS model derived from the published definitions and interactive motifs. The release gate verifies source and artifact digests. On 2026-11-27 the source moved into docs/manuscript for template rendering. On 2026-12-13 the manuscript source distinguished the author from his institutional affiliation. The current standalone PDF, DOCX and HTML carry the personal byline and a separate affiliation. The 2022/v2 files retain their original digests. The current editions share a funding illustration and two graphical abstracts tied to the versioned examples. On 2026-12-25 the interactive_source was updated to the current public Superhuman Docs address and source_accessed was refreshed."
     },
     {
       "version": "paper-2022-v2",
