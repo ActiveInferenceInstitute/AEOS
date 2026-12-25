@@ -12,7 +12,7 @@ revision ships. AEOS keeps no copy of that logic.
 | Schema | `gnn-importer-pin/v1` |
 | Repository | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
 | Tag | `v6.0.0` |
-| Revision | `574a43ed25670d52e1e6c0a8418ab25cb2f47041` |
+| Revision | `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4` |
 | Recorded | `2026-12-06` |
 
 `.github/GNN.md` is the pointer: it names the pin file, the revision, the
