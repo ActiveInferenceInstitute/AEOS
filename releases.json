@@ -60,7 +60,7 @@
           "scripts/manuscript_art.py": "8ebb33c89294ed6c4f228bd94926f2885ea479acae2b9a45f34fc1fb763e91c3",
           "scripts/render_standalone.py": "cccddf568b48624497edd6d080683652e7aa85f76d04e5a8e6d068961e1fc066",
           "docs/manuscript/figures/cover.png": "0dd9ffaf3e75af66fd00e58af9acb44786d3ef5728f5abf39b8dc0a7e55a1d69",
-          "docs/manuscript/figures/figure_registry.json": "b4a8fb4ab377d3c9aa652fa05ed8c48fab4d07d7e7fd2d34593ff196da8cb0b8",
+          "docs/manuscript/figures/figure_registry.json": "439ac066ba75c8c5ba3c746f40655f654f7fffc2613eb8ddd2dad843a6937d2a",
           "docs/manuscript/figures/inventory.png": "dbf065e4637d6255d8bfc882faa4d4f5b23e73acf6bb805021fd6f6112d4c747",
           "docs/manuscript/figures/roles.png": "c3689bc2b6a1b43ffd0848e78ac4d45566878d47754a328e13401c00a6360b23"
         }
