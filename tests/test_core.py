@@ -223,6 +223,40 @@ def test_unknown_affordance_endpoint_is_rejected() -> None:
     assert any(error.code == "unknown-reference" for error in errors)
 
 
+@pytest.mark.parametrize(
+    ("field", "wrong", "right"),
+    [
+        ("actors", "type-paper", "type-team"),
+        ("actors", "class-informational", "class-active"),
+        ("objects", "type-team", "type-paper"),
+        ("objects", "class-active", "class-informational"),
+    ],
+)
+def test_affordance_endpoint_class(field: str, wrong: str, right: str) -> None:
+    document = source()
+    affordance = document["affordances"][0]
+    affordance[field] = [wrong]
+    errors = validate_document(document)
+    assert [(error.code, error.path) for error in errors] == [("affordance-class", f"affordances[0].{field}[0]")]
+    affordance[field] = [right]
+    assert validate_document(document) == []
+
+
+@pytest.mark.parametrize("actor", ["type-paper", "class-informational"])
+def test_motif_actor_must_be_active(actor: str) -> None:
+    document = source()
+    document["motifs"][0]["steps"][0]["actor"] = actor
+    errors = validate_document(document)
+    assert [(error.code, error.path) for error in errors] == [("affordance-class", "motifs[0].steps[0].actor")]
+
+
+def test_unknown_actor_has_only_the_reference_error() -> None:
+    document = source()
+    document["motifs"][0]["steps"][0]["actor"] = "type-absent"
+    errors = validate_document(document)
+    assert [(error.code, error.path) for error in errors] == [("unknown-reference", "motifs[0].steps[0].actor")]
+
+
 def test_invalid_state_kind_is_rejected() -> None:
     document = source()
     document["states"][0]["kind"] = "unknown"

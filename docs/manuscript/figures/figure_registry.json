@@ -7,7 +7,7 @@
       "label": "fig:cover",
       "png_sha256": "0dd9ffaf3e75af66fd00e58af9acb44786d3ef5728f5abf39b8dc0a7e55a1d69",
       "source_sha256": {
-        "aeos.json": "9495529828f3a04ff5d644164cd5e97f7acfedca5df29a964f50dd6ebc2e36dd",
+        "aeos.json": "7701a062b9c6849fa4483a19b6fe68b6688db6f827b9ea232a582baf0b5c3456",
         "scripts/manuscript_art.py": "8ebb33c89294ed6c4f228bd94926f2885ea479acae2b9a45f34fc1fb763e91c3"
       }
     },
@@ -18,7 +18,7 @@
       "label": "fig:roles",
       "png_sha256": "c3689bc2b6a1b43ffd0848e78ac4d45566878d47754a328e13401c00a6360b23",
       "source_sha256": {
-        "aeos.json": "9495529828f3a04ff5d644164cd5e97f7acfedca5df29a964f50dd6ebc2e36dd",
+        "aeos.json": "7701a062b9c6849fa4483a19b6fe68b6688db6f827b9ea232a582baf0b5c3456",
         "scripts/manuscript_art.py": "8ebb33c89294ed6c4f228bd94926f2885ea479acae2b9a45f34fc1fb763e91c3"
       }
     },
@@ -29,7 +29,7 @@
       "label": "fig:inventory",
       "png_sha256": "dbf065e4637d6255d8bfc882faa4d4f5b23e73acf6bb805021fd6f6112d4c747",
       "source_sha256": {
-        "aeos.json": "9495529828f3a04ff5d644164cd5e97f7acfedca5df29a964f50dd6ebc2e36dd",
+        "aeos.json": "7701a062b9c6849fa4483a19b6fe68b6688db6f827b9ea232a582baf0b5c3456",
         "scripts/manuscript_art.py": "8ebb33c89294ed6c4f228bd94926f2885ea479acae2b9a45f34fc1fb763e91c3"
       }
     }

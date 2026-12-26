@@ -15,8 +15,11 @@ collections:
 | `motifs` | `id`, `label`, `area`, `context`, `description`, ordered `steps`. |
 
 IDs are globally unique kebab-case identifiers. References must resolve to an
-existing ID of the appropriate collection. Motif sequences start at one and
-must be contiguous. `context` is either `cesci` or `desci`.
+existing ID of the appropriate collection. Affordance and motif actors must
+reference the active class or one of its types. An affordance's `objects` list
+must reference the informational class or its types. Targets can belong to
+either class. Motif sequences start at one and must be contiguous. The
+`context` field is either `cesci` or `desci`.
 
 `aeos.json` is generated and must not be edited directly. Its top-level source
 collections preserve the YAML data, while `graph.nodes` and `graph.edges` are

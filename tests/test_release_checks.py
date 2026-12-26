@@ -276,3 +276,15 @@ def test_render_check_passes_a_symlink_free_output_dir(monkeypatch):
     assert failures == []
     output = Path(calls[0][calls[0].index("--output-dir") + 1])
     assert str(output) == str(output.resolve())
+
+
+def test_illustration_registry_tracks_current_sources() -> None:
+    registry = ROOT / "docs/manuscript/figures/figure_registry.json"
+    figures = json.loads(registry.read_text(encoding="utf-8"))["figures"]
+    expected = {
+        name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        for name in ("aeos.json", "scripts/manuscript_art.py")
+    }
+    assert figures
+    for figure in figures:
+        assert figure["source_sha256"] == expected, figure["filename"]
