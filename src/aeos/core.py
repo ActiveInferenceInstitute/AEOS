@@ -143,6 +143,8 @@ def _check_ref(
     identifier: Any,
     path: str,
     allowed: Iterable[str] | None = None,
+    *,
+    entity_class: str | None = None,
 ) -> None:
     if not isinstance(identifier, str):
         return
@@ -152,6 +154,14 @@ def _check_ref(
     if allowed and records[identifier][0] not in allowed:
         expected = ", ".join(sorted(allowed))
         errors.append(OntologyError("reference-type", f"Reference {identifier} must target {expected}.", path))
+        return
+    if entity_class is not None:
+        collection, item = records[identifier]
+        actual = identifier if collection == "entity_classes" else item.get("class")
+        if actual != entity_class:
+            errors.append(
+                OntologyError("affordance-class", f"Reference {identifier} must belong to {entity_class}.", path)
+            )
 
 
 def semantic_errors(document: dict[str, Any]) -> list[OntologyError]:
@@ -195,6 +205,7 @@ def semantic_errors(document: dict[str, Any]) -> list[OntologyError]:
             for ref_index, identifier in enumerate(references):
                 _check_ref(errors, records, identifier, f"roles[{index}].{field}[{ref_index}]", allowed)
 
+    endpoint_classes = {"actors": "class-active", "objects": "class-informational"}
     for index, item in enumerate(_items(document, "affordances")):
         areas = item.get("areas", [])
         if isinstance(areas, list):
@@ -213,6 +224,7 @@ def semantic_errors(document: dict[str, Any]) -> list[OntologyError]:
                     identifier,
                     f"affordances[{index}].{field}[{ref_index}]",
                     {"entity_classes", "entity_types"},
+                    entity_class=endpoint_classes.get(field),
                 )
 
     for index, item in enumerate(_items(document, "relationships")):
@@ -231,7 +243,14 @@ def semantic_errors(document: dict[str, Any]) -> list[OntologyError]:
                 sequence = step.get("sequence")
                 if isinstance(sequence, int):
                     sequences.append(sequence)
-                _check_ref(errors, records, step.get("actor"), f"{step_path}.actor", {"entity_classes", "entity_types"})
+                _check_ref(
+                    errors,
+                    records,
+                    step.get("actor"),
+                    f"{step_path}.actor",
+                    {"entity_classes", "entity_types"},
+                    entity_class="class-active",
+                )
                 _check_ref(errors, records, step.get("affordance"), f"{step_path}.affordance", {"affordances"})
                 _check_ref(
                     errors, records, step.get("target"), f"{step_path}.target", {"entity_classes", "entity_types"}
