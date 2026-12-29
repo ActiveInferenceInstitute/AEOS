@@ -15,15 +15,18 @@
    ./run.sh build
    ```
 
-5. Review the generated JSON with `git diff -- aeos.json`. Record your source,
-   version, differences, attribution and updated [release digests](contributing.md#release-record)
-   in the release manifest.
+5. Review the generated JSON with `git diff -- aeos.json`. Align the fork's
+   version and counts with the export and the release metadata in `.aii/`.
 6. Follow [the figure workflow](../manuscript/README.md#reading-the-opening-figures).
    In the pinned template environment, run `python scripts/manuscript_art.py --draw`
    to rebuild the artwork. Review the illustrations, source hashes, captions
    and alternative text before accepting the updated figure registry.
-7. Run `./run.sh test` after the release manifest and registry both match the
-   reviewed export.
+   If the images change, rebuild and inspect the
+   [standalone editions](../../paper/README.md#rendering-the-retained-standalone-exports).
+7. Record your source, version, differences and attribution in the release
+   manifest. Refresh the [release digests](contributing.md#release-record)
+   from the final source and generated files, including the figure registry.
+8. Run `python scripts/check_release.py` and `./run.sh test`.
 
 The build does not call Superhuman Docs, GitHub, Zenodo, or any other network
 service.
