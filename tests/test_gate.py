@@ -94,6 +94,14 @@ def run_list(runner: Path, environment: dict[str, str]) -> subprocess.CompletedP
     )
 
 
+def test_setup_instructions_name_the_gate_uv_version() -> None:
+    version = gate_uv_version()
+    quick_start = (ROOT / "README.md").read_text(encoding="utf-8").split("## Quick start", 1)[1]
+    guide = (ROOT / "docs" / "RUN_GUIDE.md").read_text(encoding="utf-8")
+    assert f"uv {version}" in quick_start.split("\n## ", 1)[0]
+    assert f"uv=={version}" in guide
+
+
 def test_gate_accepts_the_required_uv_version(tmp_path: Path) -> None:
     runner, environment = version_probe_tree(tmp_path, PROBE_UV.format(version=gate_uv_version()))
     result = run_list(runner, environment)
@@ -106,6 +114,8 @@ def test_gate_refuses_a_different_uv_version(tmp_path: Path) -> None:
     result = run_list(runner, environment)
     assert result.returncode == 2
     assert "found 9.9.9" in result.stderr
+    assert f"requires uv {gate_uv_version()}" in result.stderr
+    assert "docs/RUN_GUIDE.md#prerequisites" in result.stderr
 
 
 def test_gate_reports_uv_probe_failure(tmp_path: Path) -> None:

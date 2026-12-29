@@ -32,6 +32,17 @@ same change. `lock` checks freshness without installing packages.
 | `soffice` (LibreOffice), `pdfinfo`, `pdftoppm` | `release`, `render` | Generate and count page images from the maintained PDF and DOCX artifacts. |
 | `qpdf`, `pdftotext` | `release` | Validate PDF structure and published text. |
 
+To install the exact [uv](https://docs.astral.sh/uv/) release in a separate
+tooling environment, run these commands in the shell you will use for the gate.
+Keep that environment separate from the project’s `.venv`, which `setup` manages.
+
+```bash
+python3 -m venv "$HOME/.venvs/aeos-tools"
+"$HOME/.venvs/aeos-tools/bin/python" -m pip install 'uv==0.13.6'
+export PATH="$HOME/.venvs/aeos-tools/bin:$PATH"
+uv --version
+```
+
 Before any arm runs, `./run.sh` checks `uv` and exits with a distinct code:
 `127` when no `uv` is on `PATH`, `3` when `uv --version` fails or prints no
 version (its output is shown on stderr), and `2` when a different version is
