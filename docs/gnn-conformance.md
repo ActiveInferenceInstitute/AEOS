@@ -61,17 +61,14 @@ pointer and the documents that restated it, and ran the pinned parser
 conformance under `--parser`. The contract's own command failed there —
 `No module named gnn.importers` — because that revision predates the module.
 
-The cutover, in this change:
+The switch to the upstream reader happened at the intermediate pin `v5.1.0`
+(`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`). That release shipped
+`src/gnn/importers.py`, so AEOS removed `scripts/check_gnn.py` and the separate
+`gnn-parser` arm.
 
-- `scripts/check_gnn.py` is deleted; AEOS no longer carries a pin reader, a
-  pointer check or a specification validator of its own.
-- The pin advances from `v5.0.3` (`8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`) to
-  `v5.1.0` (`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`), the release that ships
-  `src/gnn/importers.py`.
-- `./run.sh gnn` calls that reader from `.venv-gnn`, and the separate
-  `gnn-parser` arm is gone: parsing specifications is what the reader does.
-- `.github/GNN.md`, this page, [`ecosystem.md`](reference/ecosystem.md),
-  [`RUN_GUIDE.md`](RUN_GUIDE.md), and the workflow record the new revision.
+The [current pin](../.github/gnn-pin.json) is `v6.0.0`
+(`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`). `./run.sh gnn` uses the reader
+from that revision in `.venv-gnn` to check the pin, pointer and any specifications.
 
 The previous page recorded an upstream `GNNTypeChecker` warning sentinel
 (`2` returned for warning-only results) as a pinned-revision behavior. That

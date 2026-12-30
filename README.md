@@ -67,9 +67,13 @@ migration from the interim local reader.
 
 ## Quick start
 
-Requires Python 3.12 or newer and [`uv`](https://docs.astral.sh/uv/).
+Use Python 3.12 or newer and **uv 0.13.6**. Every `./run.sh` command checks
+for that exact uv release, including `setup`. Follow the
+[pinned installation instructions](docs/RUN_GUIDE.md#prerequisites) and
+confirm the version before starting.
 
 ```bash
+uv --version
 ./run.sh setup
 ./run.sh gate
 ```

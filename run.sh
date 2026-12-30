@@ -5,9 +5,8 @@
 # Run `./run.sh help` for the list. With no argument, run the fast tests.
 set -euo pipefail
 
-# The gate is qualified on one uv release. `required-version` in pyproject.toml
-# (or uv.toml) is the wider install compatibility floor; this is the version the
-# gate actually tests. Keep it in sync with the CI setup-uv pin.
+# Every arm requires this exact uv release. Keep it in sync with the CI
+# setup action, the quick start and the installation steps in docs/RUN_GUIDE.md.
 #
 # The uv precondition exits with a distinct code so an operator can tell the
 # failures apart: 127 (no uv on PATH), 3 (`uv --version` failed or printed no
@@ -18,7 +17,7 @@ check_uv_version() {
     local uv_path have probe status
     if ! uv_path="$(command -v uv 2>/dev/null)"; then
         echo "gate requires uv ${UV_GATE_VERSION}, found none on PATH" >&2
-        echo "install it from https://docs.astral.sh/uv/ and retry" >&2
+        echo "see docs/RUN_GUIDE.md#prerequisites for installation instructions" >&2
         exit 127
     fi
     # Probe outside `set -e` so a failing `uv --version` is reported, rather
@@ -40,8 +39,8 @@ check_uv_version() {
         exit 3
     fi
     if [ "$have" != "$UV_GATE_VERSION" ]; then
-        echo "gate requires uv ${UV_GATE_VERSION}, found ${have} — run \`uv self update --version ${UV_GATE_VERSION}\` or use the pinned toolchain (e.g. \`uv tool run --from uv==${UV_GATE_VERSION} uv run ...\`)" >&2
-        echo "the compatibility floor is declared by required-version; this gate tests ${UV_GATE_VERSION}" >&2
+        echo "gate requires uv ${UV_GATE_VERSION}, found ${have} at ${uv_path}" >&2
+        echo "put the exact release first on PATH (see docs/RUN_GUIDE.md#prerequisites)" >&2
         exit 2
     fi
 }
